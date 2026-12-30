@@ -9,7 +9,8 @@
   --curva: cubic-bezier(.32, .72, 0, 1);
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+html:not(.mov) { scroll-behavior: smooth; }
+html { scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
 body { font-family: 'Geist Variable', sans-serif; font-size: 1rem; line-height: 1.5rem; color: var(--texto); background: var(--blanco); overflow-x: clip; -webkit-font-smoothing: antialiased; }
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }
@@ -24,6 +25,9 @@ h1, h2, h3 { text-wrap: balance; font-weight: 600; letter-spacing: -.03em; }
 .claro :focus-visible, .claro:focus-visible { outline-color: var(--hoja); }
 
 .t-hero { font-size: 3rem; line-height: 1; max-width: 680px; letter-spacing: -.045em; }
+.gigante { font-size: 3.75rem; line-height: 1; font-weight: 600; letter-spacing: -.055em; text-wrap: balance; }
+@media (min-width: 900px) { .gigante { font-size: 6rem; } }
+@media (min-width: 1200px) { .enorme { font-size: 8rem; } }
 .t-1 { font-size: 2.25rem; line-height: 2.5rem; max-width: 680px; }
 .t-2 { font-size: 1.5rem; line-height: 2rem; }
 .t-3 { font-size: 1.125rem; line-height: 1.75rem; letter-spacing: -.01em; }
@@ -98,6 +102,19 @@ textarea.entrada { min-height: 112px; resize: vertical; }
 .nota { font-size: .875rem; line-height: 1.25rem; color: var(--suave); }
 .listo { display: grid; gap: var(--e200); justify-items: start; } .listo[hidden] { display: none; } .listo h3:focus { outline: 0; }
 .listo .burrito { width: 112px; color: var(--hoja); }
+/* Una pregunta a la vez */
+.guia { grid-template-rows: auto 1fr auto; min-height: 600px; }
+.ruta { position: relative; height: 56px; margin-right: 40px; } .via { position: absolute; inset: auto 0 6px 0; display: flex; justify-content: space-between; } .via i { width: 10px; height: 14px; border-radius: 50%; background: var(--linea); rotate: 32deg; transition: background-color .5s var(--curva), scale .7s var(--curva); } .via i.ya { background: var(--cereza); scale: 1.25; }
+.arriero { position: absolute; z-index: 1; bottom: 4px; left: 0; width: 72px; margin-left: -36px; color: var(--hoja); transition: left .9s var(--curva); } .arriero svg { width: 100%; } .ruta .meta { position: absolute; right: -40px; bottom: 0; width: 28px; height: 28px; color: var(--hoja); } .ruta { margin-left: 36px; }
+.js .etapa:not(.ya) { display: none; } .etapa { display: grid; gap: var(--e300); align-content: start; } .etapa > h3 { outline: 0; } .etapa > h3 + * { margin-top: var(--e75); }
+.etapa.ya > * { animation: llega .7s var(--curva) backwards; } .etapa.ya > :nth-child(2) { animation-delay: .06s; } .etapa.ya > :nth-child(n + 3) { animation-delay: .12s; } @keyframes llega { from { opacity: 0; transform: translateX(calc(var(--dir, 1) * 56px)); } }
+.mandos { display: flex; align-items: center; gap: var(--e200); } .mandos .btn { margin-left: auto; min-height: 52px; padding-inline: var(--e300); } .atras { width: 52px; height: 52px; flex: none; border: 1.5px solid #8c998c; border-radius: 50%; background: none; display: grid; place-items: center; cursor: pointer; transition: background-color .5s var(--curva), transform .5s var(--curva); } .atras svg { width: 20px; height: 20px; } .atras:hover { background: var(--niebla); } .atras:active { transform: scale(.94); } .mandos [hidden] { display: none; }
+.opciones, .dias, .horas { display: grid; gap: var(--e75); } .opciones { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); } .dos-o { grid-template-columns: 1fr 1fr; } .dias { grid-template-columns: repeat(3, 1fr); } .horas { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
+.opciones .ficha span { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: var(--e200); height: 100%; min-height: 112px; padding: var(--e200); border-radius: 16px; font-weight: 600; text-wrap: balance; } .opciones .ficha svg { width: 32px; height: 32px; } .horas .ficha span { min-height: 52px; border-radius: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.atajo { display: grid; justify-items: start; gap: var(--e50); padding: var(--e200); border: 1.5px solid #8c998c; background: var(--blanco); border-radius: 16px; cursor: pointer; text-align: left; transition: background-color .4s var(--curva), color .4s var(--curva), transform .4s var(--curva); } .atajo b { font-size: 1.875rem; line-height: 2.25rem; font-weight: 600; letter-spacing: -.03em; } .atajo:hover { background: var(--niebla); border-color: var(--hoja); } .atajo:active { transform: scale(.97); } .atajo[aria-pressed='true'] { background: var(--hoja); border-color: var(--hoja); color: #fff; }
+.etapa > .campo > label:has(+ .paso) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .etapa .paso { border: 0; background: none; gap: var(--e200); } .etapa .paso button { width: 64px; height: 64px; background: var(--niebla); } .etapa .paso button:hover { background: var(--sierra); } .etapa .paso input { width: 128px; font-size: 6rem; line-height: 1; letter-spacing: -.05em; }
+.entrada.alta { min-height: 200px; }
+.resumen { display: grid; } .resumen > div { display: grid; grid-template-columns: 96px 1fr auto; gap: var(--e100); align-items: center; border-radius: 12px; } .resumen dt { color: var(--suave); } .resumen dd { font-weight: 600; overflow-wrap: anywhere; } .resumen dd::first-letter { text-transform: uppercase; } .resumen button { min-height: 44px; min-width: 44px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; border-radius: 50%; transition: background-color .4s var(--curva); } .resumen button:hover { background: var(--niebla); } .resumen svg { width: 20px; height: 20px; }
 .trampa { position: absolute; left: -9999px; }
 
 @media (prefers-reduced-motion: reduce) {

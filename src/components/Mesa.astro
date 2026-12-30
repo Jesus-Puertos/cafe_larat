@@ -1,0 +1,22 @@
+---
+import { Icon } from 'astro-icon/components';
+import { talleres } from '../data/site';
+interface Props { titulo: string; texto: string; cta: string; href: string; nivel?: 'h1' | 'h2' }
+const { titulo, texto, cta, href, nivel: H = 'h2' } = Astro.props;
+const giros = [-7, 5, -3, 8, -6, 4];
+---
+<section class="oscuro f-carmesi taller" data-taller>
+  <div class="cont taller-t"><H class="gigante">{titulo}</H><p class="t-sub">{texto}</p><a class="btn btn-c" href={href}>{cta}<Icon name="ph:arrow-right-bold" /></a></div>
+  <ul class="mesa" data-mesa aria-label="Talleres anteriores">{talleres.map((t, i) => <li class={`t${i}`} style={`--g:${giros[i]}deg`} data-timbre><div class={`timbre c-${t.color}`}><div class="marco"><Icon name={t.icono} /><span class="t-chica">{t.cuando}</span><b class="t-2">{t.titulo}</b></div></div></li>)}</ul>
+</section>
+<style>
+  /* Talleres */
+  .taller { position: relative; padding-block: var(--e900); overflow: clip; } .taller-t { display: grid; gap: var(--e300); justify-items: start; } .taller-t .gigante { max-width: 680px; }
+  .mesa { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e200); padding: var(--e700) var(--e300) 0; } .mesa li { transform: rotate(var(--g)); } .timbre { padding: var(--e200); height: 100%; } .marco { border: 1.5px solid currentColor; border-radius: 6px; min-height: 200px; height: 100%; padding: var(--e200); display: flex; flex-direction: column; } .marco svg { width: 48px; height: 48px; margin-bottom: auto; } .marco b { font-weight: 600; font-size: 1.25rem; line-height: 1.75rem; }
+  .c-hoja { background: var(--hoja); color: #fff; } .c-cereza { background: var(--cereza); color: var(--tinta); } .c-carmesi { background: #f7f0e2; color: var(--carmesi); } .c-niebla { background: var(--niebla); color: var(--hoja); }
+  @media (min-width: 640px) { .mesa { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 900px) {
+    .taller { height: 100svh; min-height: 820px; max-height: 1000px; padding: 0; } .taller-t { position: absolute; inset: 0; margin: auto; align-content: center; justify-items: center; text-align: center; height: max-content; } .mesa { position: absolute; inset: 0; display: block; padding: 0; } .mesa li { position: absolute; width: 230px; cursor: grab; touch-action: none; user-select: none; } .mesa .marco { min-height: 250px; } .mesa .marco b { font-size: 1.5rem; line-height: 2rem; }
+    .taller-t { pointer-events: none; z-index: 2; } .taller-t a { pointer-events: auto; } .mesa { z-index: 1; } .t0 { left: 4%; top: 13%; } .t1 { left: 3%; bottom: 7%; } .t2 { right: 4%; top: 12%; } .t3 { right: 3%; bottom: 8%; } .t4 { left: 25%; bottom: -6%; } .t5 { right: 25%; bottom: -8%; }
+  }
+</style>

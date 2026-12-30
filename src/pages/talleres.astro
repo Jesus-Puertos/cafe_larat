@@ -1,30 +1,62 @@
 ---
+import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import Base from '../layouts/Base.astro';
 import Formulario from '../components/Formulario.astro';
+import Etapa from '../components/Etapa.astro';
 import Error from '../components/Error.astro';
 import Paso from '../components/Paso.astro';
+import v60 from '../assets/fotos/filtrado-v60.jpg';
 import { talleres } from '../data/site';
+const giros = [-9, -4, -7, 3, 8, 5];
+const ancla = (t: string) => t.toLowerCase().replace(/[^a-z]+/g, '-');
+const sello = (c: string) => c.split(/,? (?=\d|entrada)/);
 ---
 <Base titulo="Talleres de café y arte en Orizaba | Café LARAT" descripcion="BrewBar, barra de filtrados libre, pintura, fanzine y más. Pide que te avisen del siguiente taller de Café LARAT en Orizaba.">
-  <section class="oscuro f-carmesi cabeza"><div class="cont"><h1 class="t-hero degradado">Ven por el café,<br /> quédate al taller</h1><p class="t-sub">No hace falta experiencia. En la barra se aprende probando y en la mesa, haciendo.</p><a class="btn btn-c" href="#aviso">Avísame del siguiente<Icon name="ph:arrow-down-bold" /></a></div></section>
-  <section class="oscuro f-carmesi colec"><div class="cont"><h2 class="t-1 rev cab">Los que ya vivimos</h2><ul>{talleres.map((t, i) => <li class="rev" style={`--d:${(i % 3) * .08}s`}><article class={`timbre c-${t.color}`}><div class="marco"><Icon name={t.icono} /><p class="t-chica">{t.cuando}</p><h3 class="t-2">{t.titulo}</h3><p>{t.texto}</p></div></article></li>)}</ul></div></section>
-  <section class="sec" id="aviso"><div class="cont form dos">
-    <div class="pila pega"><h2 class="t-1">Aparta tu lugar en el que sigue</h2><p class="t-sub">Las fechas salen por temporada y los lugares son pocos. Dinos qué te interesa y te escribimos cuando abra.</p>
-      <div class="timbre c-niebla" data-vista><div class="marco"><p class="t-chica">Tu boleto</p><p class="t-2" data-ver="taller" data-vacio="Elige un taller"></p><p><span data-ver="nombre" data-vacio="Tu nombre"></span>. Lugares: <span data-ver="lugares"></span></p></div></div></div>
+  <section class="entrada-t oscuro">
+    <div class="foto"><Image src={v60} alt="Barista de Café LARAT sirviendo agua sobre un filtro V60" widths={[640, 1080]} sizes="(min-width: 900px) 50vw, 100vw" loading="eager" fetchpriority="high" data-par="30" /></div>
+    <div class="cont"><div class="tit"><h1 class="gigante">Ven por el café, quédate al taller</h1><p class="t-sub">No hace falta experiencia. En la barra se aprende probando y en la mesa, haciendo.</p><a class="btn btn-c" href="#aviso">Avísame del siguiente<Icon name="ph:arrow-right-bold" /></a></div></div>
+    <ul class="abanico" data-abanico>{talleres.map((t, i) => <li style={`--g:${giros[i]}deg;--y:${[34, 10, 0, 0, 12, 36][i]}px`}><a class={`timbre c-${t.color}`} href={`#${ancla(t.id)}`}><span class="marco"><b>{t.titulo}</b><Icon name={t.icono} /></span></a></li>)}</ul>
+  </section>
+
+  <section class="album" aria-labelledby="h-album"><div class="cont"><h2 class="gigante" id="h-album">Lo que ya pasó en esta mesa</h2></div>
+    <ul>{talleres.map((t) => { const [a, b] = sello(t.cuando); return <li id={ancla(t.id)} data-pieza><article class={`timbre grande c-${t.color}`}><div class="marco">
+      <Icon name={`${t.icono}-thin`} class="dibujo" />
+      <h3 class="gigante enorme">{t.titulo}</h3>
+      <div class="baja"><p class="t-3">{t.texto}</p><a class="enlace" href="#aviso" data-elige={`taller=${t.id}`}>Quiero ir al próximo<Icon name="ph:arrow-right-bold" /></a></div>
+      <svg class="mata" viewBox="0 0 330 200" role="img" aria-label={t.cuando} data-mata><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="100" cy="100" r="92" /><circle cx="100" cy="100" r="62" />{[62, 87, 112, 137].map((y) => <path d={`M${y === 62 || y === 137 ? 190 : 198} ${y}q17-14 34 0t34 0t34 0t34 0`} />)}</g><path id={`c-${ancla(t.id)}`} d="M100 29a71 71 0 1 1-.1 0" fill="none" /><g fill="currentColor" font-weight="600"><text font-size="17" letter-spacing="2.6"><textPath href={`#c-${ancla(t.id)}`}>CAFÉ LARAT · ORIZABA, VERACRUZ ·</textPath></text><text x="100" y="99" text-anchor="middle" font-size="20">{a}</text><text x="100" y="121" text-anchor="middle" font-size="17">{b}</text></g></svg>
+    </div></article></li>; })}</ul>
+  </section>
+
+  <section class="sec f-carmesi oscuro" id="aviso"><div class="cont form dos">
+    <div class="pila pega"><h2 class="gigante">El que sigue</h2><p class="t-sub">Las fechas salen por temporada y los lugares son pocos. Te escribimos cuando abra.</p>
+      <div class="timbre boleto c-cereza" data-vista aria-hidden="true"><div class="marco"><Icon name="ph:ticket" /><b class="t-2" data-ver="taller" data-vacio="Próximo taller"></b><span><span data-ver="nombre" data-vacio="Café LARAT"></span> × <span data-ver="lugares"></span></span></div></div></div>
     <div><Formulario asunto="Me interesa un taller en LARAT" saludo="Hola, LARAT. Quiero que me avisen de un taller." boton="Avísenme por WhatsApp">
-      <fieldset><legend>¿Qué taller te llama?</legend><div class="fichas">{[...talleres.map((t) => ({ v: t.id, i: t.icono })), { v: 'El que sea', i: 'ph:hand-waving' }].map((t) => <label class="ficha"><input type="radio" name="taller" value={t.v} data-label="Taller" data-pide="Elige un taller, o el que sea." /><span><Icon name={t.i} />{t.v}</span></label>)}</div><Error /></fieldset>
-      <div class="duo"><div class="campo"><label for="t-nombre">Tu nombre</label><input class="entrada" id="t-nombre" name="nombre" autocomplete="name" data-label="Nombre" data-pide="Escribe tu nombre." /><Error /></div><Paso id="t-lugares" name="lugares" etiqueta="Lugares" max={8} valor={1} /></div>
-      <fieldset><legend>¿Has preparado café antes? <span class="opc">(opcional)</span></legend><div class="fichas">{['Nunca', 'En casa', 'Soy barista'].map((v) => <label class="ficha"><input type="radio" name="nivel" value={v} data-label="Experiencia" /><span>{v}</span></label>)}</div></fieldset>
-      <div class="campo"><label for="t-nota">¿Qué te gustaría aprender? <span class="opc">(opcional)</span></label><textarea class="entrada" id="t-nota" name="nota" data-label="Me gustaría" placeholder="Ej. arte latte, acuarela, bordado"></textarea></div>
+      <Etapa titulo="¿Cuál te llama?" auto><div class="opciones">{[...talleres.map((t) => ({ v: t.id, i: t.icono })), { v: 'El que sea', i: 'ph:hand-waving' }].map((t) => <label class="ficha"><input type="radio" name="taller" value={t.v} data-label="Taller" data-pide="Falta el taller." /><span><Icon name={t.i} />{t.v}</span></label>)}</div><Error /></Etapa>
+      <Etapa titulo="¿Has preparado café?" opcional auto><div class="opciones">{[['Nunca', 'ph:plant'], ['En casa', 'ph:house-line'], ['Soy barista', 'ph:coffee']].map(([v, i]) => <label class="ficha"><input type="radio" name="nivel" value={v} data-label="Experiencia" /><span><Icon name={i} />{v}</span></label>)}</div></Etapa>
+      <Etapa titulo="¿Cuántos lugares?"><Paso id="t-lugares" name="lugares" etiqueta="Lugares" max={8} valor={1} /></Etapa>
+      <Etapa titulo="¿A nombre de quién?"><div class="campo"><label for="t-nombre">Tu nombre</label><input class="entrada" id="t-nombre" name="nombre" autocomplete="name" data-label="Nombre" data-pide="Falta tu nombre." /><Error /></div><div class="campo"><label for="t-nota">¿Qué te gustaría aprender? <span class="opc">(opcional)</span></label><textarea class="entrada" id="t-nota" name="nota" data-label="Me gustaría" placeholder="Ej. arte latte, acuarela, bordado"></textarea></div></Etapa>
     </Formulario></div>
   </div></section>
 </Base>
 <style>
-  .cabeza { padding-top: 160px; } .cabeza .cont { display: grid; gap: var(--e300); justify-items: start; } .colec { padding-block: var(--e800) var(--e900); margin-top: -1px; }
-  .colec ul { display: grid; gap: var(--e300); } .timbre { height: 100%; padding: var(--e300); } .marco { height: 100%; border: 1.5px solid currentColor; border-radius: 8px; padding: var(--e300); display: grid; gap: var(--e75); align-content: end; min-height: 280px; } .marco > :global(svg) { width: 56px; height: 56px; margin-bottom: auto; align-self: start; }
-  .c-hoja { background: var(--hoja); color: #fff; } .c-cereza { background: var(--cereza); color: var(--tinta); } .c-carmesi { background: #f7f0e2; color: var(--carmesi); } .c-niebla { background: var(--niebla); color: var(--hoja); }
-  .colec li:hover .timbre { transform: rotate(-1deg) translateY(-6px); } .colec .timbre { transition: transform .8s var(--curva); }
-  .pega .timbre { max-width: 360px; height: auto; margin-top: var(--e400); } .pega .marco { min-height: 176px; } [data-falta] { opacity: .75; }
-  @media (min-width: 640px) { .colec ul { grid-template-columns: 1fr 1fr; } } @media (min-width: 1000px) { .colec ul { grid-template-columns: repeat(3, 1fr); } .dos { grid-template-columns: 1fr 1.3fr; } .pega { position: sticky; top: 112px; } }
+  .c-hoja { --f: #1f3d2b; background: var(--hoja); color: #fff; } .c-cereza { --f: #e8b23a; background: var(--cereza); color: var(--tinta); } .c-carmesi { --f: #f7e3dc; background: #f7e3dc; color: var(--carmesi); } .c-niebla { --f: #cfdcc6; background: var(--sierra); color: var(--hoja); }
+  .entrada-t { position: relative; background: #131209; overflow: clip; padding-top: 58svh; isolation: isolate; } .foto { position: absolute; inset: 0 0 auto; height: 62svh; overflow: hidden; z-index: -1; } .foto :global(img) { width: 100%; height: calc(100% + 80px); margin-top: -40px; object-fit: cover; object-position: 50% 60%; } .foto::after { content: ''; position: absolute; inset: 0; background: #1312094d; }
+  .tit { display: grid; gap: var(--e300); justify-items: start; } .tit .t-sub { color: #ddd8c8; }
+  .abanico { display: flex; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; padding: var(--e700) var(--e300) var(--e600); } .abanico li { flex: none; width: 168px; height: 216px; margin-right: -20px; transform: translateY(var(--y)) rotate(var(--g)); transition: transform .8s var(--curva); scroll-snap-align: center; } .abanico a { display: block; height: 100%; padding: var(--e200); text-decoration: none; }
+  .abanico .marco { display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: var(--e100); border: 1.5px solid currentColor; border-radius: 6px; } .abanico .marco :global(svg) { width: 40px; height: 40px; } .abanico b { font-weight: 600; font-size: 1.125rem; line-height: 1.25; } .abanico li:has(a:hover), .abanico li:has(a:focus-visible) { transform: translateY(-24px) rotate(0deg) scale(1.04); z-index: 3; }
+  .album { background: var(--blanco); padding-block: var(--e900); } .album h2 { max-width: 900px; margin-bottom: var(--e700); } .album ul { display: grid; gap: var(--e300); max-width: 1376px; margin-inline: auto; padding-inline: var(--e200); }
+  .album li { position: sticky; top: 24px; scroll-margin-top: -72px; } .grande { padding: var(--e200); transform-origin: 50% 0; } .grande .marco { position: relative; overflow: hidden; border: 2px solid currentColor; border-radius: 12px; min-height: min(560px, 78svh); padding: var(--e300); display: flex; flex-direction: column; justify-content: flex-end; gap: var(--e300); }
+  .dibujo { stroke: var(--f); stroke-width: 4.5; position: absolute; right: -56px; top: -8px; width: 264px; height: 264px; } .grande h3 { position: relative; } .grande h3, .baja { max-width: 860px; } .baja { position: relative; display: grid; gap: var(--e75); } .baja p { max-width: 420px; } .grande .enlace { text-decoration-color: currentColor; justify-self: start; }
+  .mata { position: absolute; left: 20px; top: 24px; width: 200px; rotate: -12deg; }
+  .boleto { display: none; } [data-falta] { opacity: .8; }
+  @media (min-width: 640px) { .mata { left: auto; right: 40px; top: auto; bottom: 40px; width: 280px; } .dibujo { width: 420px; height: 420px; right: -40px; top: -48px; } }
+  @media (min-width: 900px) {
+    .entrada-t { min-height: max(100svh, 720px); padding-top: 0; display: grid; grid-template-rows: 1fr auto; } .foto { left: 50%; height: 100%; } .foto::after { background: #1312095c; } .foto :global(img) { object-position: 50% 50%; }
+    .entrada-t > .cont { display: grid; align-items: center; padding-block: 112px var(--e300); } .tit { max-width: min(560px, 46vw); } .tit .gigante { font-size: clamp(3.75rem, 11svh, 6rem); }
+    .abanico { justify-content: center; overflow: visible; padding: 0 0 0; margin-bottom: -56px; } .abanico li { width: 208px; height: 264px; }
+    .grande .marco { min-height: min(720px, 86svh); padding: var(--e600); } .dibujo { width: min(600px, 64svh); height: min(600px, 64svh); right: 0; top: -64px; }
+  }
+  @media (min-width: 1000px) { .dos { grid-template-columns: 1fr 1.4fr; } .pega { position: sticky; top: 112px; } .boleto { display: block; width: 260px; height: 320px; padding: var(--e200); margin-top: var(--e500); rotate: -5deg; } .boleto .marco { height: 100%; border: 1.5px solid currentColor; border-radius: 8px; padding: var(--e200); display: flex; flex-direction: column; gap: var(--e75); } .boleto .marco > :global(svg) { width: 64px; height: 64px; margin-bottom: auto; } .boleto b { font-weight: 600; } }
+  @media (max-height: 600px) { .album li { position: static; } }
 </style>

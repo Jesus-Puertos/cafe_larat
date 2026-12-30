@@ -2,16 +2,27 @@
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import Base from '../layouts/Base.astro';
+import Mesa from '../components/Mesa.astro';
 import Vaso from '../components/Vaso.astro';
+import letras from '../data/letras.json';
+import escena from '../assets/fotos/hero-escena.png';
+import escenaLatte from '../assets/fotos/escena-latte.png';
+import escenaCalabaza from '../assets/fotos/escena-calabaza.png';
+import escenaFrio from '../assets/fotos/escena-frio.png';
+import calabaza from '../assets/fotos/toma-calabaza.png';
+import frio from '../assets/fotos/toma-frio.png';
+import vaso from '../assets/fotos/vaso-corte.png';
+import pico from '../assets/fotos/pico-orizaba.jpg';
+import pan from '../assets/fotos/latte.jpg';
+import prensa from '../assets/fotos/prensa-francesa.jpg';
 import Faq from '../components/Faq.astro';
-import { autor, contacto, faq, horario, resenas, talleres } from '../data/site';
+import { autor, contacto, faq, horario, resenas } from '../data/site';
 import latte from '../assets/fotos/latte-manos.jpg';
 import capas from '../assets/fotos/bebida-capas.jpg';
 import ensalada from '../assets/fotos/ensalada-fresa.jpg';
 import tosta from '../assets/fotos/tosta-tocino.jpg';
 import v60 from '../assets/fotos/filtrado-v60.jpg';
-import neon from '../assets/fotos/neon.jpg';
-import flor from '../assets/fotos/flor.jpg';
+import flor from '../assets/fotos/floracion.jpg';
 import fruto from '../assets/fotos/fruto-maduro.jpg';
 import tueste from '../assets/fotos/tueste.jpg';
 const dias = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -21,118 +32,126 @@ const schema = { '@context': 'https://schema.org', '@graph': [
     address: { '@type': 'PostalAddress', streetAddress: 'Diag. de Avenida 2 1, Moctezuma', addressLocality: 'Orizaba', addressRegion: 'Veracruz', postalCode: '94380', addressCountry: 'MX' }, geo: { '@type': 'GeoCoordinates', latitude: contacto.lat, longitude: contacto.lng },
     openingHoursSpecification: horario.map((x, i) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: dias[i], opens: hh(x.abre), closes: hh(x.cierra) })) },
   { '@type': 'FAQPage', mainEntity: faq.map((q) => ({ '@type': 'Question', name: q.p, acceptedAnswer: { '@type': 'Answer', text: q.r } })) } ] };
-const platos = [
-  { img: capas, t: 'Bebidas frías', d: 'En capas, para tomar despacio.', alt: 'Vaso acanalado con una bebida fría en capas verde y ámbar, con una rama de romero', c: 'alta' },
-  { img: v60, t: 'Filtrados', d: 'Tú eliges el método.', alt: 'Barista vierte agua sobre un cono V60', c: '' },
-  { img: tosta, t: 'Menú nuevo', d: 'Tostas y baguettes recién salidos.', alt: 'Pan tostado con lechuga, tocino y aderezo sobre un plato café', c: '' },
-  { img: ensalada, t: 'Ensalada de fresa', d: 'Arándano, nuez y queso.', alt: 'Ensalada con fresas, arándanos, nuez y queso desmoronado', c: 'ancha' },
+// pos: lugar de la bebida dentro de su escena de luz (en %)
+const tomas = [
+  { n: 'Fría en capas', esc: escena, obj: vaso, pos: 'left:34.3%;top:20.5%;width:31.4%', alt: 'Bebida fría en capas ámbar y verde, con hielo y romero' },
+  { n: 'Latte', esc: escenaLatte, alt: 'Manos sosteniendo un latte con dibujo de hoja en taza de cerámica' },
+  { n: 'Latte de calabaza', esc: escenaCalabaza, obj: calabaza, pos: 'left:28.3%;top:42.45%;width:45%', alt: 'Latte de calabaza caliente con especias, en taza blanca' },
+  { n: 'Calabaza frío', esc: escenaFrio, obj: frio, pos: 'left:21.75%;top:25.45%;width:43%', alt: 'Latte de calabaza frío con espuma, especias y popote metálico' },
 ];
+const camino = [
+  { img: pico, t: 'Sierra', d: 'Zongolica, Veracruz. Desde la finca se ve el Pico de Orizaba.', alt: 'Pico de Orizaba nevado detrás de la sierra verde' },
+  { img: flor, t: 'Flor', d: 'Unos días al año la mata se cubre de blanco.', alt: 'Racimos de flor blanca de café' },
+  { img: fruto, t: 'Fruto', d: 'La cereza madura en la rama hasta tomar color.', alt: 'Cerezas de café amarillas en la rama' },
+  { img: tueste, t: 'Fuego', d: 'Tostamos cada muestra en la barra, a la vista de quien esté.', alt: 'Grano recién tostado saliendo de la tostadora' },
+];
+const galeria = [
+  { img: ensalada, t: 'Ensalada de fresa', d: 'Arándano, nuez y queso', alt: 'Ensalada con fresas, arándanos, nuez y queso', c: 'g-alta' },
+  { img: latte, t: 'Latte', d: 'Con dibujo distinto cada vez', alt: 'Manos sosteniendo un latte con dibujo de hoja', c: 'g-ovalo' },
+  { img: tosta, t: 'Tostas', d: 'Del menú nuevo', alt: 'Pan tostado con lechuga, tocino y aderezo', c: 'g-cuadro' },
+  { img: v60, t: 'Filtrados', d: 'Tú eliges el método', alt: 'Barista vierte agua sobre un cono V60', c: 'g-alta' },
+  { img: pan, t: 'De temporada', d: 'Latte de calabaza en otoño', alt: 'Latte en taza blanca sobre plato de madera', c: 'g-ovalo' },
+  { img: prensa, t: 'Para la mesa', d: 'Prensa francesa y pan', alt: 'Prensa francesa, taza y pan sobre una charola', c: 'g-cuadro' },
+];
+const fondos = ['#EE8A34', '#8A1726', '#E8C73A'];
 ---
 <Base titulo="Café LARAT | Café de Zongolica en Orizaba" descripcion="Cafetería en el sur de Orizaba con café de altura de Zongolica, tostado en la barra. Bebidas de autor, comida y talleres. Abierto todos los días." schema={schema}>
-  <section class="hero">
+  <section class="hero oscuro" data-hero>
     <div class="cont hero-in">
-      <div class="hero-txt">
-        <h1 class="t-hero degradado">De la sierra<br /> a tu taza,<br /> sin prisa</h1>
-        <p class="t-sub">Café de altura de Zongolica, tostado en nuestra barra y servido en el sur de Orizaba.</p>
-        <div class="acciones"><a class="btn" href="/visitanos/#mesa">Aparta tu mesa<Icon name="ph:arrow-right-bold" /></a></div>
-        <p class="t-chica prueba"><Icon name="ph:star-fill" /><span><strong>5.0 en Google</strong>, con 9 reseñas</span></p>
-      </div>
-      <div class="hero-foto"><div class="ovalo"><Image src={latte} alt="Manos sosteniendo un latte con dibujo de hoja, con la playera de Café LARAT al fondo" widths={[320, 480, 720]} sizes="(min-width: 1000px) 400px, 280px" loading="eager" fetchpriority="high" /></div></div>
-    </div>
-    <svg class="sierra" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <path fill="var(--niebla)" d="M0 250L120 214L250 236L390 170L470 186L560 116L640 60L664 72L690 58L770 128L860 172L960 150L1090 214L1220 180L1330 222L1440 196V420H0Z" />
-      <path fill="#fff" d="M560 116L640 60L664 72L690 58L770 128L742 122L716 134L690 112L664 132L636 110L606 128L586 114Z" />
-      <path fill="var(--sierra)" d="M0 306Q110 250 236 284T470 262T700 288T930 240T1180 282T1440 244V420H0Z" />
-      <path fill="var(--hoja)" d="M0 372Q130 330 270 348T540 336T800 350T1040 318T1260 342T1440 312V421H0Z" />
-      <path data-cresta fill="none" d="M0 372Q130 330 270 348T540 336T800 350T1040 318T1260 342T1440 312" />
-      <g data-burro transform="translate(660 344)" color="var(--hoja)"><use href="/logo.svg#burro" x="-66" y="-81" width="132" height="82" /></g>
-    </svg>
-  </section>
-
-  <section class="oscuro f-hoja datos">
-    <div class="cont">
-      <p class="vivo"><i></i><span data-estado>Lunes a viernes, 7:00 a 21:00</span></p>
-      <p><Icon name="ph:map-pin" /><a href={contacto.maps} target="_blank" rel="noopener">Colonia Moctezuma, Orizaba</a></p>
-      <p><Icon name="ph:mountains" /><span>Café de altura, Zongolica</span></p>
+      <div class="hero-txt"><h1 class="t-hero degradado">De la sierra<br /> a tu taza</h1><p>Café de Zongolica, tostado y servido en el sur de Orizaba.</p><div class="acciones"><a class="btn btn-c" href="/visitanos/#mesa">Aparta tu mesa<Icon name="ph:arrow-right-bold" /></a><a class="enlace" href="/menu/">Ver el menú</a></div></div>
+      <div class="bebida" data-bebida><div class="lienzo">{tomas.map((t, i) => <div class={`toma ${i ? '' : 'ya'}`} data-toma aria-hidden={i ? 'true' : 'false'}>
+        <Image class="escena" src={t.esc} alt={t.obj ? '' : t.alt} widths={[900, 1400, 2000]} sizes="(min-width: 900px) 140svh, 90svh" format="webp" quality={88} loading="eager" fetchpriority={i ? 'low' : 'auto'} />
+        {t.obj && <div class="obj" style={t.pos}><Image src={t.obj} alt={t.alt} widths={[500, t.obj.width]} sizes="(min-width: 900px) 640px, 420px" format="webp" quality={90} loading="eager" fetchpriority={i ? 'low' : 'high'} /></div>}
+      </div>)}</div></div>
+      <div class="carta" role="group" aria-label="Bebidas en la portada" data-carta>{tomas.map((t, i) => <button type="button" data-ir={i} aria-pressed={i ? 'false' : 'true'}><span>{t.n}</span><i aria-hidden="true"></i></button>)}<button type="button" class="pausa" data-pausa aria-label="Pausar el cambio de bebidas"><Icon name="ph:pause-fill" class="p1" /><Icon name="ph:play-fill" class="p2" /></button></div>
     </div>
   </section>
 
-  <section class="sec">
-    <div class="cont">
-      <div class="cab rev"><h2 class="t-1">Lo que se antoja hoy</h2><p class="t-sub">Entre semana abrimos a las siete. Ven a desayunar, a comer algo rico o solo por un café.</p></div>
-      <ul class="mosaico">{platos.map((p, i) => <li class={`rev ${p.c}`} style={`--d:${i * .08}s`}><a href="/menu/"><Image src={p.img} alt={p.alt} widths={[400, 720, 1067]} sizes="(min-width: 900px) 40vw, 92vw" /><span class="eti"><b class="t-3">{p.t}</b><span class="t-chica">{p.d}</span></span></a></li>)}</ul>
-      <p class="rev mas"><a class="enlace" href="/menu/">Ver el menú completo<Icon name="ph:arrow-right-bold" /></a></p>
-    </div>
+  <section class="camino" data-camino>
+    <h2 class="camino-t">Conocemos el café<br /> desde que es flor</h2>
+    {camino.map((c, i) => <div class="capa oscuro" data-capa style={`z-index:${i + 1}`}><Image src={c.img} style={i === 0 ? "object-position:50% 76%" : undefined} alt={c.alt} widths={[640, 1080, 1440]} sizes="100vw" /><div class="cont"><h3 class="gigante">{c.t}</h3><p>{c.d}</p></div></div>)}
+    <a class="btn btn-c camino-b" href="/finca/">Recorrer la finca<Icon name="ph:arrow-right-bold" /></a>
   </section>
 
-  <section class="oscuro f-tinta">
-    <div class="cont sec">
-      <div class="cab rev"><h2 class="t-1">Bebidas con nombre<br /> y con autor</h2><p class="t-sub">Cada barista diseñó la suya. Se parecen a quien las hizo.</p></div>
-      <ul class="autores">{autor.map((b, i) => <li class="rev" style={`--d:${i * .1}s`}>
-        <Vaso capas={b.capas} adorno={b.adorno} id={String(i)} />
-        <div class="pila"><div><h3 class="t-2">{b.nombre}</h3><p class="t-chica firma">{b.firma}, con {b.base.toLowerCase()}</p></div><p>{b.texto}</p><ul class="notas t-chica">{b.notas.map((n) => <li>{n}</li>)}</ul></div>
-      </li>)}</ul>
-    </div>
-  </section>
+  <section class="autores" aria-label="Bebidas de autor">{autor.map((b, i) => <article class={`panel ${i === 1 ? 'oscuro' : ''}`} style={`--f:${fondos[i]};color:${i === 1 ? '#fff' : '#181818'}`} data-panel>
+    <div class="cont panel-in">
+      <div class="panel-txt"><p class="t-3">{b.firma}</p><h2 class="gigante">{b.nombre}</h2><p class="t-2">{b.texto}</p><ul>{[b.base, ...b.notas].map((n) => <li>{n}</li>)}</ul></div>
+      <div class="panel-vaso"><Vaso capas={b.capas} adorno={b.adorno} id={String(i)} /></div>
+    </div></article>)}</section>
 
-  <section class="sec">
-    <div class="cont origen">
-      <div class="trio rev"><div class="ovalo"><Image src={flor} alt="Flor blanca de cafeto" width={420} /></div><div class="ovalo"><Image src={fruto} alt="Cerezas de café amarillas en la rama" width={420} /></div><div class="ovalo"><Image src={tueste} alt="Grano recién tostado saliendo de la tostadora" width={420} /></div></div>
-      <div class="pila rev"><h2 class="t-1">Conocemos el café desde que es flor</h2><p class="t-sub">Antes que barra fuimos finca. Sigue el camino del grano, de la mata en Zongolica a la taza en Orizaba.</p><a class="enlace" href="/finca/">Recorrer la finca<Icon name="ph:arrow-right-bold" /></a></div>
-    </div>
-  </section>
+  <section class="antojo" data-antojo><div class="riel" data-riel>
+    <div class="antojo-t"><h2 class="gigante">Lo que se antoja</h2><p class="t-sub">Entre semana abrimos a las siete. Ven a desayunar, a comer algo rico o solo por un café.</p><a class="btn" href="/menu/">Ver el menú<Icon name="ph:arrow-right-bold" /></a></div>
+    {galeria.map((g) => <figure class={g.c}><div><Image src={g.img} alt={g.alt} widths={[480, 900]} sizes="(min-width: 900px) 520px, 78vw" /></div><figcaption><b class="t-2">{g.t}</b><span>{g.d}</span></figcaption></figure>)}
+  </div></section>
 
   <section class="f-niebla lema"><div class="cont"><p data-palabras>Tostamos cada muestra en la barra. Lo que hueles al entrar es lo que vas a tomar.</p></div></section>
 
-  <section class="oscuro f-carmesi sec">
-    <div class="cont">
-      <div class="cab rev"><h2 class="t-1">También venimos a aprender</h2><p class="t-sub">Barismo, pintura, fanzine y flores. Estos son algunos de los talleres que ya vivimos.</p></div>
-      <ul class="timbres">{talleres.slice(0, 4).map((t, i) => <li class="rev" style={`--d:${i * .08}s`}><div class="timbre t-hoja"><Icon name={t.icono} /><b class="t-3">{t.titulo}</b><span class="t-chica">{t.cuando}</span></div></li>)}</ul>
-      <p class="rev mas"><a class="btn btn-c" href="/talleres/">Avísame del siguiente<Icon name="ph:arrow-right-bold" /></a></p>
-    </div>
-  </section>
+  <Mesa titulo="También venimos a aprender" texto="Barismo, pintura, fanzine y flores. Los talleres que ya vivimos caben en esta mesa." cta="Avísame del siguiente" href="/talleres/#aviso" />
 
-  <section class="sec">
-    <div class="cont">
-      <h2 class="t-1 rev cab">Lo que dicen al salir</h2>
-      <ul class="voces">{resenas.map((r, i) => <li class="rev" style={`--d:${i * .08}s`}><blockquote class={i === 0 ? 't-2' : 't-3'}>{r.texto}</blockquote><p class="t-chica">{r.autor}, en Google</p></li>)}</ul>
-      <p class="rev mas"><a class="enlace" href={contacto.maps} target="_blank" rel="noopener">Leer todas en Google<Icon name="ph:arrow-up-right-bold" /></a></p>
-    </div>
-  </section>
+  <section class="sec voz"><div class="cont">
+    <div class="nota5"><p class="gigante" aria-hidden="true">5.0</p><p class="t-3">En Google, con 9 reseñas</p><a class="enlace" href={contacto.maps} target="_blank" rel="noopener">Leerlas todas<Icon name="ph:arrow-up-right-bold" /></a></div>
+    <ul>{resenas.map((r) => <li class="rev"><blockquote>{r.texto}</blockquote><p>{r.autor}</p></li>)}</ul>
+  </div></section>
 
   <section class="f-niebla sec"><div class="cont preg"><h2 class="t-1 rev">Antes de venir</h2><div class="rev"><Faq lista={faq} /></div></div></section>
 
-  <section class="oscuro f-hoja sec">
-    <div class="cont cierre">
-      <div class="luz rev"><Image src={neon} alt="Letrero de neón de Café LARAT bajo lámparas de filamento" width={590} /></div>
-      <div class="pila rev"><h2 class="t-1">La luz está prendida</h2><p class="t-sub">Dinos cuántos vienen y a qué hora. Te confirmamos por mensaje.</p><a class="btn btn-c" href="/visitanos/#mesa">Aparta tu mesa<Icon name="ph:arrow-right-bold" /></a></div>
+  <section class="noche oscuro" data-noche>
+    <div class="letrero" aria-hidden="true" data-letrero>
+      <div class="n-cafe tubo">{['vidrio', 'halo', 'gas'].map((c) => <svg class={c} viewBox="0 0 1025 300"><use href="/logo.svg#cafe" /></svg>)}</div>
+      <div class="n-larat">{letras.map((l, i) => <div class="tubo" style={`--n:${i}`}>{['vidrio', 'halo', 'gas', 'chispa'].map((c) => <svg class={c} viewBox={`${l.x - 8} -8 ${l.w + 16} 326`}><path d={l.d} pathLength="1" /></svg>)}</div>)}</div>
     </div>
+    <div class="cont"><h2 class="t-1">La luz está prendida</h2><p class="t-sub">Café, mesa y sobremesa hasta las nueve de la noche.</p><a class="btn btn-c" href="/visitanos/#mesa">Aparta tu mesa<Icon name="ph:arrow-right-bold" /></a></div>
   </section>
 </Base>
 <style>
-  .hero { position: relative; padding-top: 128px; overflow: clip; }
-  .hero-in { position: relative; display: grid; gap: var(--e500); }
-  .hero-txt { display: grid; gap: var(--e300); justify-items: start; align-content: center; position: relative; z-index: 3; }
-  .prueba { display: flex; align-items: center; gap: var(--e75); } .prueba svg { width: 20px; color: #b37f0c; }
-  .hero-foto { width: min(280px, 72vw); margin-inline: auto; padding: var(--e100); border: 3px solid var(--cereza); border-radius: 50%; position: relative; z-index: 1; margin-bottom: 104px; }
-  .sierra { position: absolute; inset: auto 0 -1px; width: 100%; height: 300px; z-index: 0; pointer-events: none; }
-  .datos { padding-block: var(--e200) var(--e400); position: relative; } .datos .cont { display: grid; gap: var(--e75) var(--e500); } .datos p { display: flex; align-items: center; gap: var(--e75); min-height: 32px; font-weight: 500; } .datos svg { width: 20px; height: 20px; color: var(--cereza); } .datos a { padding-block: var(--e100); text-underline-offset: 6px; text-decoration-color: var(--cereza); }
-  .vivo i { width: 10px; height: 10px; margin: 5px; border-radius: 50%; background: #d8877a; } .vivo[data-abierto='true'] i { background: #9be28a; animation: late 2.4s var(--curva) infinite; } @keyframes late { 50% { box-shadow: 0 0 0 7px #9be28a33; } }
-  .mosaico { display: grid; gap: var(--e200); } .mosaico a { position: relative; display: block; height: 100%; min-height: 320px; border-radius: 24px; overflow: hidden; text-decoration: none; }
-  .mosaico img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--curva); } .mosaico a:hover img { transform: scale(1.05); }
-  .eti { position: absolute; left: var(--e75); bottom: var(--e75); display: grid; background: var(--blanco); color: var(--tinta); padding: var(--e100) var(--e200); border-radius: 16px; max-width: calc(100% - 16px); }
-  .mas { margin-top: var(--e400); }
-  .autores { display: grid; gap: var(--e600) var(--e400); } .autores > li { display: grid; gap: var(--e300); align-content: start; } .firma { color: var(--cereza); margin-top: var(--e50); }
-  :global(.vaso) { height: 280px; width: auto; justify-self: start; margin-left: -24px; } :global(.vaso path[class]) { transition: transform 1.2s var(--curva); } .autores > li:hover :global(.c1) { transform: translateY(-9px); } .autores > li:hover :global(.c2) { transform: translateY(8px); } .autores > li:hover :global(.c3) { transform: translateY(-7px); }
-  .notas { display: flex; flex-wrap: wrap; gap: var(--e75); } .notas li { border: 1px solid #6b6b6b; border-radius: 9999px; padding: var(--e50) var(--e100); }
-  .origen, .cierre, .preg { display: grid; gap: var(--e600); align-items: center; }
-  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--e100); } .trio > :nth-child(2) { transform: translateY(32px); } .trio > :nth-child(3) { transform: translateY(64px); } .trio { padding-bottom: 64px; }
-  .lema { padding-block: var(--e900); } .lema p { font-size: 2.25rem; line-height: 2.5rem; font-weight: 600; letter-spacing: -.04em; max-width: 960px; text-wrap: balance; color: var(--hoja); }
-  .timbres { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--e200); } .timbre { background: #f7f0e2; color: var(--carmesi); padding: var(--e400) var(--e300); min-height: 240px; height: 100%; display: flex; flex-direction: column; } .timbre svg { width: 48px; height: 48px; margin-bottom: auto; } .timbre b { font-weight: 600; margin-top: var(--e300); } .timbres li { transition-property: opacity, transform, filter; } .timbres .timbre { transition: transform .8s var(--curva); } .timbres li:nth-child(odd) .timbre { transform: rotate(-1.5deg); } .timbres li:nth-child(even) .timbre { transform: rotate(1.5deg); } .timbres li:hover .timbre { transform: rotate(0) translateY(-6px); }
-  .voces { display: grid; gap: var(--e400) var(--e600); } .voces blockquote { text-wrap: pretty; } .voces p { color: var(--suave); margin-top: var(--e100); }
-  .luz { border-radius: 24px; overflow: hidden; max-width: 480px; } .luz img { width: 100%; }
-  @media (max-width: 420px) { .timbre { padding: var(--e300) var(--e200); } }
-  @media (min-width: 768px) { .datos .cont { display: flex; justify-content: space-between; } .lema p { font-size: 3.75rem; line-height: 1; } .timbres { grid-template-columns: repeat(4, 1fr); gap: var(--e300); } .autores { grid-template-columns: repeat(3, 1fr); } .voces { grid-template-columns: 1.4fr 1fr 1fr; } }
-  @media (min-width: 900px) { .mosaico { grid-template-columns: 1.1fr 1fr 1fr; grid-template-rows: 340px 300px; } .mosaico .alta { grid-row: span 2; } .mosaico .ancha { grid-column: span 2; } .mosaico .ancha img { object-position: 50% 45%; } }
-  @media (min-width: 1000px) { .hero { padding-top: 120px; } .hero-in { grid-template-columns: 1fr 400px; min-height: 700px; align-items: start; } .hero-txt { padding-top: 48px; } .hero-foto { width: 400px; margin: 0; } .sierra { height: 420px; } .origen { grid-template-columns: 1fr 1fr; gap: var(--e900); } .preg { grid-template-columns: 1fr 1.6fr; align-items: start; } .cierre { grid-template-columns: 480px 1fr; gap: var(--e900); } }
+  /* Portada: la escena mide 2000/1180 del alto del vaso y su mesa queda en el mismo punto */
+  .hero { position: relative; margin-bottom: -1px; min-height: max(100svh, 640px); background: #131209; overflow: clip; isolation: isolate; display: grid; }
+  .hero-in { display: flex; flex-direction: column-reverse; justify-content: space-between; gap: var(--e600); padding-block: 112px var(--e300); }
+  .hero-txt { position: relative; z-index: 2; display: grid; gap: var(--e200); max-width: 680px; } .hero-txt p { font-size: 1.125rem; line-height: 1.75rem; color: #ddd8c8; max-width: 400px; }
+  .bebida { --a: clamp(280px, 100svh - 520px, 560px); position: relative; height: var(--a); aspect-ratio: 628/1180; align-self: center; }
+  .lienzo { position: absolute; width: calc(var(--a) * 2000 / 1180); aspect-ratio: 1; left: 50%; translate: -50% 0; top: calc(var(--a) * -410 / 1180); }
+  .toma { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1.1s var(--curva), visibility 0s 1.1s; } .toma.ya { opacity: 1; visibility: visible; transition-delay: 0s; } .toma :global(img) { width: 100%; height: 100%; max-width: none; } .obj { position: absolute; } .obj :global(img) { height: auto; }
+  .toma .obj :global(img), .toma > :global(.escena:last-child) { transition: transform 1.3s var(--curva), filter 1.1s var(--curva); transform-origin: 50% 90%; } .toma .obj :global(img) { transform: translateX(22%) rotate(7deg); filter: brightness(.15); } .toma > :global(.escena:last-child) { transform: scale(1.08); }
+  .toma.sale .obj :global(img) { transform: translateX(-22%) rotate(-7deg); } .toma.ya .obj :global(img), .toma.ya > :global(.escena:last-child) { transform: none; filter: none; }
+  .toma:first-child .obj :global(img) { animation: prende 2.2s var(--curva) .1s backwards; } .toma:first-child > :global(.escena) { animation: luz 2.4s var(--curva) .1s backwards; } @keyframes prende { from { filter: brightness(.08); transform: translateY(40px); } } @keyframes luz { from { opacity: 0; } }
+  .carta { position: relative; z-index: 2; display: flex; align-items: flex-end; gap: var(--e100); order: -1; } .hero-in > .hero-txt { order: -2; }
+  .carta button { border: 0; background: none; padding: 0; cursor: pointer; min-height: 44px; display: grid; align-content: end; gap: var(--e75); text-align: left; color: #b9b4a3; font-weight: 500; transition: color .5s var(--curva); } .carta button:hover, .carta [aria-pressed='true'] { color: #fff; } .carta button[data-ir] { flex: 1; } .carta button[data-ir] span { font-size: .875rem; line-height: 1.25rem; }
+  .carta i { height: 4px; border-radius: 9999px; background: #4a4632; overflow: hidden; position: relative; } .carta i::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--cereza); transform: scaleX(0); transform-origin: 0 50%; } .carta [aria-pressed='true'] i::after { transform: scaleX(1); } .carta.anda [aria-pressed='true'] i::after { animation: avance 5.5s linear; } @keyframes avance { from { transform: scaleX(0); } }
+  .carta .pausa { width: 44px; height: 44px; border-radius: 50%; place-content: center; } .pausa svg { width: 20px; height: 20px; } .p2 { display: none; } .carta:not(.anda) .p2 { display: block; } .carta:not(.anda) .p1 { display: none; }
+  /* Camino */
+  .camino { position: relative; background: #131209; color: #fff; display: grid; } .camino-t { padding: var(--e900) var(--e300) var(--e600); text-align: center; font-size: 2.25rem; line-height: 2.5rem; letter-spacing: -.05em; }
+  .capa { position: relative; min-height: 70svh; display: flex; align-items: flex-end; overflow: hidden; } .capa img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .capa::after { content: ''; position: absolute; inset: 0; background: #0f1a1273; } .capa .cont { position: relative; z-index: 1; padding-bottom: var(--e800); display: grid; gap: var(--e100); } .capa p { font-size: 1.25rem; line-height: 1.75rem; max-width: 420px; }
+  .camino-b { position: absolute; z-index: 9; right: 24px; bottom: 24px; }
+  :global(.mov) .camino { height: 100svh; overflow: clip; } :global(.mov) .camino-t { position: absolute; inset: 0; display: grid; place-content: start center; padding-top: 13svh; } :global(.mov) .capa { position: absolute; inset: 0; min-height: 0; clip-path: ellipse(0% 0% at 50% 66%); } :global(.mov) .camino-b { opacity: 0; visibility: hidden; }
+  /* Autor */
+  .panel { position: sticky; top: 0; min-height: 100svh; background: var(--f); overflow: clip; display: grid; } .panel-in { display: grid; align-content: center; gap: var(--e300); padding-block: 104px var(--e400); }
+  .panel-txt { display: grid; gap: var(--e200); } .panel-txt .t-2 { max-width: 440px; font-weight: 500; } .panel ul { display: flex; flex-wrap: wrap; gap: var(--e75); } .panel li { border: 1.5px solid currentColor; border-radius: 9999px; padding: var(--e75) var(--e200); font-weight: 500; }
+  .panel-vaso { justify-self: center; transform-origin: 50% 90%; } .panel :global(.vaso) { height: min(42svh, 640px); width: auto; overflow: visible; }
+  /* Antojo */
+  .antojo { background: var(--blanco); overflow: clip; } .riel { display: flex; gap: var(--e300); padding: var(--e900) var(--e300); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 24px; align-items: center; } .riel > * { flex: none; scroll-snap-align: start; } .antojo-t { width: min(80vw, 520px); display: grid; gap: var(--e300); justify-items: start; }
+  figure > div { overflow: hidden; border-radius: 24px; } figure img { width: 100%; height: 100%; object-fit: cover; } .g-alta > div { width: min(76vw, 460px); height: min(60svh, 620px); } .g-cuadro > div { width: min(76vw, 420px); height: min(44svh, 420px); } .g-ovalo > div { width: min(64vw, 360px); aspect-ratio: 25/36; border-radius: 50%; } figcaption { display: grid; padding-top: var(--e200); color: var(--suave); } figcaption b { font-weight: 600; color: var(--texto); } .g-ovalo figcaption { text-align: center; }
+  :global(.mov) .riel[data-fijo] { overflow: visible; width: max-content; height: 100svh; padding: 88px var(--e900) var(--e300); gap: var(--e800); }
+  .lema { padding-block: var(--e900); } .lema p { font-size: 2.25rem; line-height: 2.5rem; font-weight: 600; letter-spacing: -.045em; text-wrap: balance; color: var(--hoja); }
+  /* Voces */
+  .voz .cont { display: grid; gap: var(--e600); } .nota5 .gigante { font-size: 8rem; color: var(--hoja); font-variant-numeric: tabular-nums; } .voz ul { display: grid; gap: var(--e500); } .voz blockquote { font-size: 1.5rem; line-height: 2rem; font-weight: 500; letter-spacing: -.025em; text-wrap: balance; } .voz li p { color: var(--suave); margin-top: var(--e100); }
+  .preg { display: grid; gap: var(--e600); }
+  /* Noche */
+  .noche { background: #131209; padding-block: var(--e900); overflow: clip; } .noche .cont { display: grid; justify-items: center; text-align: center; gap: var(--e200); margin-top: var(--e700); }
+  .letrero { width: min(1100px, 92vw); margin-inline: auto; } .n-larat { display: flex; gap: 2.5%; margin-top: var(--e300); } .n-cafe { width: 42%; margin-inline: auto; }
+  /* Cada letra son capas: vidrio apagado, resplandor en la pared, gas encendido y un destello que lo recorre */
+  .tubo { position: relative; min-width: 0; } .n-larat .tubo { flex: 1; } .tubo svg { overflow: visible; width: 100%; } .tubo svg + svg { position: absolute; top: 0; left: 0; }
+  .n-larat path { fill: none; stroke: currentColor; stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; }
+  .vidrio { color: #3b3626; } .halo { color: #ffb52e; filter: blur(18px); will-change: opacity; } .n-larat .halo path { stroke-width: 18; } .gas { color: #fff3cf; filter: drop-shadow(0 0 4px #ffd977) drop-shadow(0 0 14px #e8a52a); will-change: opacity; }
+  .chispa { color: #fff; opacity: 0; } .chispa path { stroke-width: 9; stroke-dasharray: .1 .9; } 
+  :global(.mov) .letrero.viva .chispa { filter: drop-shadow(0 0 8px #fff0b8) drop-shadow(0 0 18px #ffc648); animation: recorre 6s linear infinite; animation-delay: calc(var(--n) * .42s); } @keyframes recorre { 0% { opacity: 0; stroke-dashoffset: 1; } 4% { opacity: 1; } 26% { opacity: 1; } 30%, 100% { opacity: 0; stroke-dashoffset: 0; } }
+
+  @media (min-width: 900px) {
+    .camino .gigante, .nota5 .gigante { font-size: 8rem; } .camino-t { font-size: 4.5rem; line-height: 1; }
+    .hero-in { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: var(--e400); padding-block: 96px var(--e300); } .hero-txt { gap: var(--e300); } .hero-txt .t-hero { font-size: 6rem; } .hero-txt p { font-size: 1.25rem; line-height: 1.75rem; }
+    .hero-in > .hero-txt { order: 0; align-self: center; } .bebida { --a: clamp(480px, 100svh - 150px, 940px); justify-self: center; grid-column: 2; grid-row: 1 / 3; } .carta { order: 0; grid-column: 1; align-self: end; max-width: 620px; width: 100%; gap: var(--e200); padding-bottom: var(--e200); } .hero-in { grid-template-rows: 1fr auto; } .carta button[data-ir] { flex: auto; } .carta button[data-ir] span { font-size: 1rem; line-height: 1.5rem; white-space: nowrap; }
+    .panel-in { grid-template-columns: 1.15fr 1fr; align-items: center; gap: var(--e600); } .panel-txt { gap: var(--e300); } .panel .gigante { font-size: 8rem; } .panel :global(.vaso) { height: min(76svh, 760px); } .panel:nth-child(2) .panel-txt { order: 2; }
+    .antojo-t { width: 560px; } .g-alta > div { width: 460px; height: min(66svh, 640px); } .g-cuadro > div { width: 440px; height: min(46svh, 440px); } .g-ovalo > div { width: auto; height: min(60svh, 560px); } .g-cuadro { align-self: flex-end; } 
+    .lema p { font-size: 6rem; line-height: 1; } .lema { padding-block: 0; min-height: 100svh; display: grid; align-items: center; }
+    .voz .cont { grid-template-columns: 1fr 1.7fr; align-items: start; } .nota5 { position: sticky; top: 120px; } .voz blockquote { font-size: 2.25rem; line-height: 2.5rem; } .voz ul { gap: var(--e800); } .preg { grid-template-columns: 1fr 1.6fr; }
+  }
 </style>

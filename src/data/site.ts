@@ -130,7 +130,7 @@ export const faq = [
   { p: '¿De dónde viene el café?', r: 'Es café de altura de Zongolica, Veracruz. Lo tostamos por muestras en la misma barra.' },
   { p: '¿Hay opciones para quien no toma café?', r: 'Sí. El taro es de las más recomendadas, y también hay comida, bowls y postres.' },
   { p: '¿Cuánto se gasta por persona?', r: 'Las personas que han opinado en Google reportan entre 1 y 100 pesos.' },
-  { p: '¿Cómo me entero de los talleres?', r: 'Llena el formulario de talleres y te escribimos cuando abra la siguiente fecha. También se anuncian en Instagram.' },
+  { p: '¿Cómo me entero de los talleres?', r: 'Deja tu nombre en la página de talleres y te escribimos cuando abra la siguiente fecha. También se anuncian en Instagram.' },
 ];
 
 export const h = (n: number) => `${n}:00`;

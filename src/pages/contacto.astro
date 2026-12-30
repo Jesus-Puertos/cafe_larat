@@ -3,6 +3,7 @@ import { Icon } from 'astro-icon/components';
 import Base from '../layouts/Base.astro';
 import Formulario from '../components/Formulario.astro';
 import Error from '../components/Error.astro';
+import Etapa from '../components/Etapa.astro';
 import { contacto } from '../data/site';
 const vias = [
   { i: 'ph:instagram-logo', t: '@cafelarat', d: 'Lo de cada día', h: contacto.instagram }, { i: 'ph:facebook-logo', t: 'Café LARAT', d: 'Messenger y avisos', h: contacto.facebook },
@@ -11,17 +12,16 @@ const vias = [
 ---
 <Base titulo="Contacto | Café LARAT, Orizaba" descripcion="Escríbele a Café LARAT para eventos, propuestas de taller, compra de café o cualquier duda.">
   <section class="cabeza"><div class="cont form dos">
-    <div class="pila"><h1 class="t-hero degradado">Cuéntanos</h1><p class="t-sub">¿Un cumpleaños en la barra, un taller que quieres dar, café para tu negocio? Por aquí empieza.</p>
+    <div class="pila"><h1 class="gigante">Cuéntanos</h1><p class="t-sub">¿Un cumpleaños en la barra, un taller que quieres dar, café para tu negocio? Por aquí empieza.</p>
       <ul>{vias.map((v) => <li><a href={v.h} {...(v.h.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}><span class="ico"><Icon name={v.i} /></span><span><b>{v.t}</b><span class="t-chica">{v.d}</span></span></a></li>)}</ul></div>
     <div><Formulario asunto="Mensaje desde el sitio de Café LARAT" saludo="Hola, LARAT. Les escribo desde su sitio." boton="Enviar por WhatsApp">
-      <fieldset><legend>¿De qué se trata?</legend><div class="fichas">{['Una duda', 'Un evento privado', 'Quiero dar un taller', 'Café para mi negocio'].map((v) => <label class="ficha"><input type="radio" name="tema" value={v} data-label="Tema" data-pide="Elige un tema." /><span>{v}</span></label>)}</div><Error /></fieldset>
-      <div class="duo"><div class="campo"><label for="k-nombre">Tu nombre</label><input class="entrada" id="k-nombre" name="nombre" autocomplete="name" data-label="Nombre" data-pide="Escribe tu nombre." /><Error /></div>
-      <div class="campo"><label for="k-correo">Tu correo</label><input class="entrada" id="k-correo" name="correo" type="email" autocomplete="email" data-label="Correo" data-pide="Escribe tu correo." placeholder="nombre@correo.com" /><Error /></div></div>
-      <div class="campo"><label for="k-msj">Mensaje</label><textarea class="entrada" id="k-msj" name="mensaje" data-label="Mensaje" data-pide="Escribe tu mensaje."></textarea><Error /></div>
+      <Etapa titulo="¿De qué se trata?" auto><div class="opciones dos-o">{[['Una duda', 'ph:chat-circle-dots'], ['Un evento privado', 'ph:confetti'], ['Quiero dar un taller', 'ph:paint-brush'], ['Café para mi negocio', 'ph:storefront']].map(([v, i]) => <label class="ficha"><input type="radio" name="tema" value={v} data-label="Tema" data-pide="Falta el tema." /><span><Icon name={i} />{v}</span></label>)}</div><Error /></Etapa>
+      <Etapa titulo="Te leemos"><div class="campo"><label for="k-msj">Tu mensaje</label><textarea class="entrada alta" id="k-msj" name="mensaje" data-label="Mensaje" data-pide="Falta tu mensaje."></textarea><Error /></div></Etapa>
+      <Etapa titulo="¿Quién escribe?"><div class="campo"><label for="k-nombre">Tu nombre</label><input class="entrada" id="k-nombre" name="nombre" autocomplete="name" data-label="Nombre" data-pide="Falta tu nombre." /><Error /></div><div class="campo"><label for="k-correo">Tu correo</label><input class="entrada" id="k-correo" name="correo" type="email" autocomplete="email" data-label="Correo" data-pide="Falta tu correo." placeholder="nombre@correo.com" /><Error /></div></Etapa>
     </Formulario></div>
   </div></section>
 </Base>
 <style>
-  .cabeza { padding-block: 144px var(--e900); } ul { margin-top: var(--e400) !important; display: grid; gap: var(--e75); } li a { display: flex; align-items: center; gap: var(--e200); text-decoration: none; padding: var(--e75); border-radius: 16px; margin-left: -8px; transition: background-color .5s var(--curva); } li a:hover { background: var(--niebla); } b { display: block; font-weight: 600; overflow-wrap: anywhere; } .ico { flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--cereza); display: grid; place-items: center; } .ico :global(svg) { width: 24px; height: 24px; }
+  .cabeza { padding-block: 144px var(--e900); background: var(--cereza); --suave: #181818; } .cabeza :global(.form-caja) { --suave: #4b544c; } ul { margin-top: var(--e400) !important; display: grid; gap: var(--e75); } li a { display: flex; align-items: center; gap: var(--e200); text-decoration: none; padding: var(--e75); border-radius: 16px; margin-left: -8px; transition: background-color .5s var(--curva); } li a:hover { background: #f4c65d; } b { display: block; font-weight: 600; overflow-wrap: anywhere; } .ico { flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--tinta); color: var(--cereza); display: grid; place-items: center; } .ico :global(svg) { width: 24px; height: 24px; }
   @media (min-width: 1000px) { .dos { grid-template-columns: 1fr 1.2fr; } }
 </style>

@@ -1,25 +1,30 @@
 ---
-// Marco común: valida, arma el mensaje y lo abre en WhatsApp o correo.
+// Marco común: una pregunta a la vez, valida, arma el mensaje y lo abre en WhatsApp o correo.
 import { Icon } from 'astro-icon/components';
 interface Props { asunto: string; saludo: string; boton: string; nota?: string }
 const { asunto, saludo, boton, nota } = Astro.props;
 ---
-<form class="form-caja claro" novalidate data-form data-asunto={asunto} data-saludo={saludo}>
-  <slot />
+<form class="form-caja claro guia" novalidate data-form data-asunto={asunto} data-saludo={saludo}>
+  <div class="ruta" aria-hidden="true"><div class="via" data-via></div><div class="arriero" data-anda><svg viewBox="0 0 1375 855" data-burrito="800" data-fondo="#fff"><use href="/logo.svg#burro" /></svg></div><Icon name="ph:coffee-fill" class="meta" /></div>
+  <div class="etapas"><slot />
+    <div class="etapa" role="group" aria-label="Así va tu mensaje" data-etapa data-final><h3 class="t-1" tabindex="-1">¿Todo bien?</h3><dl class="resumen" data-resumen></dl><p class="nota">{nota ?? 'Se abre WhatsApp con todo escrito.'}</p></div>
+  </div>
   <div class="trampa" aria-hidden="true"><label>No llenar<input name="_web" tabindex="-1" autocomplete="off" /></label></div>
-  <div class="pila">
-    <button class="btn" type="submit"><Icon name="ph:whatsapp-logo-bold" />{boton}</button>
-    <p class="nota">{nota ?? 'Se abre WhatsApp con tu mensaje escrito. Tú lo revisas y lo envías.'}</p>
+  <div class="mandos">
+    <button class="atras" type="button" data-atras aria-label="Pregunta anterior"><Icon name="ph:arrow-left-bold" /></button>
+    <p class="nota" data-cuenta aria-live="polite"></p>
+    <button class="btn" type="submit" data-sigue><span data-texto>Siguiente</span><Icon name="ph:arrow-right-bold" /></button>
+    <button class="btn" type="submit" data-envia><Icon name="ph:whatsapp-logo-bold" />{boton}</button>
   </div>
 </form>
 <div class="form-caja listo claro" hidden data-listo>
-  <svg class="burrito" viewBox="0 0 1375 855" aria-hidden="true"><use href="/logo.svg#burro" /></svg>
-  <h3 class="t-2" tabindex="-1">Tu mensaje está listo</h3>
-  <p>Falta enviarlo. Si WhatsApp no se abrió, usa cualquiera de estas opciones.</p>
+  <svg class="burrito" viewBox="0 0 1375 855" aria-hidden="true" data-burrito="2600"><use href="/logo.svg#burro" /></svg>
+  <h3 class="t-1" tabindex="-1">Tu mensaje está listo</h3>
+  <p>Envíalo por WhatsApp y te contestamos por ahí.</p>
   <div class="acciones">
     <a class="btn" data-wa target="_blank" rel="noopener"><Icon name="ph:whatsapp-logo-bold" />Abrir WhatsApp</a>
     <a class="btn btn-l" data-mail><Icon name="ph:envelope-simple-bold" />Enviar por correo</a>
     <button class="btn btn-l" type="button" data-copiar><Icon name="ph:copy-bold" /><span aria-live="polite">Copiar mensaje</span></button>
   </div>
-  <button class="enlace" style="background:none;border:0;cursor:pointer;padding:0;text-decoration-line:underline" type="button" data-volver>Corregir mis datos</button>
+  <button class="enlace" style="background:none;border:0;cursor:pointer;padding:0;text-decoration-line:underline" type="button" data-volver>Cambiar algo</button>
 </div>

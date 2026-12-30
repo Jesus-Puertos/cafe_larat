@@ -5,10 +5,11 @@ import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import Formulario from '../components/Formulario.astro';
 import Error from '../components/Error.astro';
+import Etapa from '../components/Etapa.astro';
 import Paso from '../components/Paso.astro';
 import Faq from '../components/Faq.astro';
 import mano from '../assets/fotos/bolsa-250.jpg';
-import b500 from '../assets/fotos/bolsa-500.jpg';
+import bolsa from '../assets/fotos/bolsa-corte.png';
 const moliendas = [['Grano entero', 'Lo mueles en casa'], ['Prensa francesa', 'Molienda gruesa'], ['V60 o filtro', 'Molienda media'], ['Cafetera italiana', 'Molienda fina'], ['Espresso', 'Molienda muy fina']];
 const dudas = [
   { p: '¿Cuánto cuesta la bolsa?', r: 'Te confirmamos precio y disponibilidad por mensaje antes de que pagues algo.' },
@@ -18,25 +19,29 @@ const dudas = [
 ];
 ---
 <Base titulo="Café de Zongolica en bolsa, 250 y 500 g | Café LARAT" descripcion="Pide café de altura de Zongolica en bolsa de 250 o 500 gramos, en grano o molido para tu cafetera. Recoge en Orizaba.">
-  <section class="cabeza"><div class="cont"><div class="pila"><h1 class="t-hero degradado">Llévate la finca<br /> a tu cocina</h1><p class="t-sub">Café de altura de Zongolica en bolsa, en grano o molido para tu cafetera.</p><a class="btn" href="#pedido">Arma tu bolsa<Icon name="ph:arrow-down-bold" /></a></div>
-    <div class="fotos"><div class="ovalo"><Image src={mano} alt="Mano sosteniendo una bolsa de Café LARAT de 250 gramos frente a la sierra" widths={[320, 640]} sizes="340px" loading="eager" /></div><div class="ovalo"><Image src={b500} alt="Bolsa negra de Café LARAT de 500 gramos con etiqueta blanca" widths={[320, 640]} sizes="260px" loading="eager" /></div></div></div></section>
+  <section class="cabeza"><p class="fondo" aria-hidden="true">Zongolica</p><div class="cont"><h1 class="gigante">Llévate la finca a tu cocina</h1>
+    <div class="bolsa-r" data-entra><div data-inclina><Image src={bolsa} alt="Bolsa negra de Café LARAT de 500 gramos con etiqueta blanca" widths={[400, 838]} sizes="(min-width: 1000px) 460px, 300px" format="webp" quality={88} loading="eager" fetchpriority="high" /></div></div>
+    <div class="pila"><p class="t-sub">Café de altura de Zongolica en bolsa de 250 o 500 gramos, en grano o molido para tu cafetera.</p><a class="btn" href="#pedido">Arma tu bolsa<Icon name="ph:arrow-down-bold" /></a></div></div></section>
+  <section class="ladera"><Image src={mano} alt="Mano sosteniendo una bolsa de Café LARAT de 250 gramos frente a la sierra" widths={[640, 1440]} sizes="100vw" data-par="60" /></section>
   <section class="f-niebla sec" id="pedido"><div class="cont form dos">
-    <div class="pega"><div class="bolsa oscuro" data-vista aria-hidden="true"><div class="cierre"></div><Logo alto={230} /><div class="etq"><p>Café de altura, Zongolica</p><p class="t-2" data-ver="tamano" data-vacio="Elige tamaño"></p><p data-ver="molienda" data-vacio="Elige molienda"></p><p class="t-chica">Para <span data-ver="nombre" data-vacio="ti"></span></p></div><span class="cant t-3">×<span data-ver="bolsas"></span></span></div></div>
+    <div class="pega"><div class="bolsa oscuro" data-vista aria-hidden="true"><div class="cierre"></div><Logo alto={230} /><div class="etq"><p>Café de altura, Zongolica</p><p class="t-2" data-ver="tamano" data-vacio="250 o 500 g"></p><p data-ver="molienda" data-vacio="En grano o molido"></p><p class="t-chica">Para <span data-ver="nombre" data-vacio="ti"></span></p></div><span class="cant t-3">×<span data-ver="bolsas"></span></span></div></div>
     <div class="pila"><h2 class="t-1 cab">Arma tu bolsa</h2><div><Formulario asunto="Pedido de café en bolsa" saludo="Hola, LARAT. Quiero pedir café en bolsa." boton="Pedir por WhatsApp" nota="Es una solicitud, no un cobro. Te confirmamos precio y disponibilidad antes de apartarla.">
-      <fieldset><legend>Tamaño</legend><div class="fichas">{['250 gramos', '500 gramos'].map((v) => <label class="ficha"><input type="radio" name="tamano" value={v} data-label="Tamaño" data-pide="Elige un tamaño." /><span>{v}</span></label>)}</div><Error /></fieldset>
-      <fieldset><legend>Molienda</legend><div class="mol">{moliendas.map(([v, d]) => <label class="ficha"><input type="radio" name="molienda" value={v} data-label="Molienda" data-pide="Elige una molienda." /><span><b>{v}</b><small class="t-chica">{d}</small></span></label>)}</div><Error /></fieldset>
-      <div class="duo"><div class="campo"><label for="c-nombre">Tu nombre</label><input class="entrada" id="c-nombre" name="nombre" autocomplete="name" data-label="Nombre" data-pide="Escribe tu nombre." /><Error /></div><Paso id="c-bolsas" name="bolsas" etiqueta="Bolsas" max={20} valor={1} /></div>
-      <div class="campo"><label for="c-nota">Nota <span class="opc">(opcional)</span></label><textarea class="entrada" id="c-nota" name="nota" data-label="Nota" placeholder="Ej. paso el viernes, es para regalo"></textarea></div>
+      <Etapa titulo="¿De qué tamaño?" auto><div class="opciones dos-o">{[['250 gramos', 'ph:coffee-bean'], ['500 gramos', 'ph:bag']].map(([v, i]) => <label class="ficha"><input type="radio" name="tamano" value={v} data-label="Tamaño" data-pide="Falta el tamaño." /><span><Icon name={i} />{v}</span></label>)}</div><Error /></Etapa>
+      <Etapa titulo="¿Con qué lo preparas?" auto><div class="mol">{moliendas.map(([v, d]) => <label class="ficha"><input type="radio" name="molienda" value={v} data-label="Molienda" data-pide="Falta la molienda." /><span><b>{v}</b><small class="t-chica">{d}</small></span></label>)}</div><Error /></Etapa>
+      <Etapa titulo="¿Cuántas bolsas?"><Paso id="c-bolsas" name="bolsas" etiqueta="Bolsas" max={20} valor={1} /></Etapa>
+      <Etapa titulo="¿Para quién es?"><div class="campo"><label for="c-nombre">Tu nombre</label><input class="entrada" id="c-nombre" name="nombre" autocomplete="name" data-label="Nombre" data-pide="Falta tu nombre." /><Error /></div><div class="campo"><label for="c-nota">Nota <span class="opc">(opcional)</span></label><textarea class="entrada" id="c-nota" name="nota" data-label="Nota" placeholder="Ej. paso el viernes, es para regalo"></textarea></div></Etapa>
     </Formulario></div></div>
   </div></section>
   <section class="sec"><div class="cont preg"><h2 class="t-1">Dudas sobre la bolsa</h2><div class="gris"><Faq lista={dudas} /></div></div></section>
 </Base>
 <style>
-  .cabeza { padding-block: 144px var(--e800); } .cabeza .cont { display: grid; gap: var(--e600); align-items: center; } .fotos { display: flex; align-items: flex-end; } .fotos .ovalo:first-child { width: 58%; max-width: 340px; } .fotos .ovalo:last-child { width: 42%; max-width: 240px; margin-left: -32px; border: 8px solid var(--blanco); }
+  .cabeza { position: relative; background: var(--cereza); overflow: clip; padding-block: 128px var(--e600); --suave: #181818; } .cabeza .cont { position: relative; display: grid; gap: var(--e400); } .cabeza .btn { background: var(--tinta); } .bolsa-r { width: min(300px, 76vw); justify-self: center; }
+  .fondo { position: absolute; left: 50%; bottom: 25%; translate: -50% 0; font-size: 26vw; line-height: 1; font-weight: 600; letter-spacing: -.07em; color: #f1c65f; white-space: nowrap; }
+  .ladera { height: 80svh; overflow: hidden; } .ladera :global(img) { width: 100%; height: calc(100% + 120px); margin-top: -60px; object-fit: cover; object-position: 50% 45%; }
   .bolsa { position: relative; width: min(320px, 100%); margin-inline: auto; background: var(--tinta); border-radius: 16px 16px 32px 32px; padding: var(--e700) var(--e300) var(--e400); display: grid; justify-items: center; gap: var(--e300); text-align: center; transition: transform .9s var(--curva), padding .9s var(--curva); transform: scale(.92); } .bolsa[data-tam^='500'] { transform: scale(1); padding-block: var(--e900) var(--e600); }
   .cierre { position: absolute; top: 24px; inset-inline: 0; height: 12px; background: var(--tinta-2); } .etq { display: grid; gap: var(--e50); min-height: 124px; } .etq p:first-child { color: var(--cereza); } .cant { position: absolute; right: -12px; bottom: 24px; background: var(--cereza); color: var(--tinta); font-weight: 600; min-width: 56px; height: 56px; border-radius: 9999px; display: grid; grid-auto-flow: column; place-content: center; }
   .mol { display: grid; gap: var(--e75); } .mol span { border-radius: 16px; justify-content: space-between; } .mol small { opacity: .85; } b { font-weight: 600; }
   .cab { margin-bottom: 0; } .preg { display: grid; gap: var(--e500); } .gris :global(details) { background: var(--niebla); }
   @media (min-width: 640px) { .mol { grid-template-columns: 1fr 1fr; } .mol span { flex-direction: column; align-items: flex-start; gap: 0; } }
-  @media (min-width: 1000px) { .cabeza .cont { grid-template-columns: 1.1fr 1fr; } .fotos { justify-content: flex-end; } .dos { grid-template-columns: 1fr 1.4fr; } .pega { position: sticky; top: 112px; } .preg { grid-template-columns: 1fr 1.6fr; } }
+  @media (min-width: 1000px) { .cabeza { min-height: 100svh; display: grid; align-items: center; } .cabeza .cont { grid-template-columns: 1.2fr 460px .8fr; align-items: end; gap: var(--e500); } .cabeza .gigante { align-self: center; font-size: 4.5rem; } .bolsa-r { width: min(460px, 56svh); } .dos { grid-template-columns: 1fr 1.4fr; } .pega { position: sticky; top: 112px; } .preg { grid-template-columns: 1fr 1.6fr; } }
 </style>

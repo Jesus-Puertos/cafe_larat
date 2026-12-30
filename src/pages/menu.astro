@@ -2,36 +2,43 @@
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import Base from '../layouts/Base.astro';
+import Vaso from '../components/Vaso.astro';
+import vaso from '../assets/fotos/vaso-corte.png';
 import { autor, menu } from '../data/site';
 import cafe from '../assets/fotos/latte.jpg';
 import frias from '../assets/fotos/bebida-capas.jpg';
 import comida from '../assets/fotos/ensalada-fresa.jpg';
 import dulce from '../assets/fotos/prensa-francesa.jpg';
+const secciones = [{ id: 'autor', titulo: 'De autor' }, ...menu];
 const fotos: Record<string, any> = { cafe: { src: cafe, alt: 'Latte en taza blanca sobre plato de madera' }, frias: { src: frias, alt: 'Bebida fría en capas con romero' }, comida: { src: comida, alt: 'Ensalada con fresas, arándanos, nuez y queso' }, dulce: { src: dulce, alt: 'Prensa francesa, taza y pan sobre una charola' } };
 ---
 <Base titulo="Menú | Café LARAT, Orizaba" descripcion="Café, bebidas de autor, frappés, baguettes, ensaladas y postres de Café LARAT en Orizaba.">
-  <section class="cab-menu"><div class="cont">
-    <h1 class="t-hero degradado">El menú</h1><p class="t-sub">Lo que sale de la barra y de la cocina. Los precios y lo que hay hoy te los damos en el mostrador.</p>
-    <div class="fichas" role="group" aria-label="Filtrar el menú">{[{ id: 'todo', titulo: 'Todo' }, { id: 'autor', titulo: 'De autor' }, ...menu].map((g, i) => <button class="filtro" type="button" data-filtro={g.id} aria-pressed={i === 0 ? 'true' : 'false'}>{g.titulo}</button>)}</div>
-  </div></section>
-  <div class="cont grupos">
-    <section data-grupo="autor" class="autor oscuro"><h2 class="t-1">De autor</h2><ul>{autor.map((b) => <li><span class="gota" style={`background:${b.capas[1]}`} aria-hidden="true"></span><h3 class="t-3">{b.nombre}</h3><p class="t-chica">{b.base}. {b.notas.join(', ')}.</p></li>)}</ul></section>
-    {menu.map((g) => <section data-grupo={g.id} class="grupo">
-      <div class="lado"><div class="ovalo"><Image {...fotos[g.id]} widths={[240, 480]} sizes="240px" /></div></div>
-      <div><h2 class="t-1">{g.titulo}</h2><p class="nota-g">{g.nota}</p><ul>{g.items.map((p) => <li><div><h3 class="t-3">{p.nombre}</h3><p>{p.texto}</p></div>{p.sello && <span class="sello t-chica">{p.sello}</span>}</li>)}</ul></div>
-    </section>)}
-  </div>
+  <section class="cab-menu"><div class="cont"><div class="pila"><h1 class="gigante enorme">Lo que hay en la barra</h1><p class="t-sub">Y también en la cocina. Los precios y lo que hay hoy te los damos en el mostrador.</p></div><div class="copa" data-entra><div data-inclina><Image src={vaso} alt="Bebida fría en capas verde y ámbar con romero" widths={[320, 798]} sizes="360px" format="webp" quality={88} loading="eager" /></div></div></div></section>
+  <div class="cuerpo"><nav class="indice" aria-label="Secciones del menú" data-indice><div class="riel">{secciones.map((g) => <a href={`#${g.id}`}>{g.titulo}</a>)}<i data-marca></i></div></nav>
+  <div class="grupos">
+    <section id="autor" class="oscuro f-carmesi"><div class="cont"><h2 class="gigante enorme">De autor</h2><ul class="tres">{autor.map((b, i) => <li><Vaso capas={b.capas} adorno={b.adorno} id={`m${i}`} /><h3 class="t-1">{b.nombre}</h3><p>{b.base}. {b.notas.join(', ')}.</p></li>)}</ul></div></section>
+    {menu.map((g) => <section id={g.id} class={`g-${g.id}`}><div class="cont grupo">
+      <div class="lado"><h2 class="gigante enorme">{g.titulo}</h2><p class="t-3">{g.nota}</p><div class="ovalo"><Image {...fotos[g.id]} widths={[320, 760]} sizes="380px" /></div></div>
+      <ul class="lista">{g.items.map((p) => <li><h3 class="t-1">{p.nombre}{p.sello && <span class="sello">{p.sello}</span>}</h3><p class="t-3">{p.texto}</p></li>)}</ul>
+    </div></section>)}
+  </div></div>
   <section class="f-niebla sec"><div class="cont pila"><h2 class="t-1">¿Ya sabes qué vas a pedir?</h2><p class="t-sub">Aparta tu mesa y cuéntanos el antojo en la nota.</p><a class="btn" href="/visitanos/#mesa">Aparta tu mesa<Icon name="ph:arrow-right-bold" /></a></div></section>
 </Base>
 <style>
-  .cab-menu { padding-top: 144px; } .cab-menu .cont { display: grid; gap: var(--e300); }
-  .filtro { min-height: 44px; padding: var(--e75) var(--e200); border-radius: 9999px; border: 1.5px solid #8c998c; background: none; cursor: pointer; font-weight: 500; transition: background-color .5s var(--curva), color .5s var(--curva), transform .5s var(--curva); } .filtro:hover { background: var(--niebla); } .filtro:active { transform: scale(.97); } .filtro[aria-pressed='true'] { background: var(--hoja); border-color: var(--hoja); color: #fff; }
-  .grupos { padding-block: var(--e600) var(--e900); display: grid; gap: var(--e800); min-height: 640px; align-content: start; }
-  [data-grupo]:not([hidden]) { animation: entra .8s var(--curva); } @keyframes entra { from { opacity: 0; transform: translateY(24px); } }
-  [hidden] { display: none !important; }
-  .autor { background: var(--tinta); border-radius: 24px; padding: var(--e400) var(--e300); display: grid; gap: var(--e400); } .autor ul { display: grid; gap: var(--e300) var(--e400); } .autor li { display: grid; grid-template-columns: 24px 1fr; gap: 0 var(--e100); align-items: center; align-content: start; } .autor li p { grid-column: 2; color: var(--suave); } .gota { width: 24px; height: 34px; border-radius: 50%; }
-  .grupo { display: grid; gap: var(--e400); align-items: start; } .lado .ovalo { width: 160px; } .nota-g { color: var(--suave); margin-top: var(--e100); }
-  .grupo ul { margin-top: var(--e300); display: grid; gap: var(--e300) var(--e600); } .grupo li { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--e200); } .grupo li p { color: var(--suave); }
-  .sello { flex: none; background: var(--cereza); color: var(--tinta); font-weight: 600; border-radius: 9999px; padding: var(--e50) var(--e100); }
-  @media (min-width: 768px) { .autor { padding: var(--e600); } .autor ul { grid-template-columns: repeat(3, 1fr); } .grupo { grid-template-columns: 240px 1fr; gap: var(--e800); } .lado { position: sticky; top: 112px; } .lado .ovalo { width: 240px; } .grupo ul { grid-template-columns: 1fr 1fr; } }
+  .cab-menu { background: var(--cereza); --suave: #181818; overflow: clip; padding-top: 128px; } .cab-menu .cont { display: grid; gap: var(--e400); } .copa { width: 220px; justify-self: center; margin-bottom: -80px; }
+  .indice { position: sticky; top: 0; z-index: 20; height: 72px; background: var(--carmesi); color: #fff; transition: top .7s var(--curva), background-color .6s var(--curva), color .6s var(--curva); } :global(html:has(.isla.fija:not(.fuera))) .indice { top: 80px; }
+  .riel { position: relative; max-width: 1248px; height: 100%; margin-inline: auto; padding-inline: var(--e100); display: flex; overflow-x: auto; scrollbar-width: none; } .riel a { flex: none; display: flex; align-items: center; padding-inline: var(--e100); font-size: 1.125rem; line-height: 1.75rem; font-weight: 500; text-decoration: none; opacity: .72; transition: opacity .5s var(--curva); } .riel a:hover, .riel a[aria-current] { opacity: 1; } .riel a[aria-current] { font-weight: 600; } .riel a:focus-visible { outline-offset: -6px; outline-color: currentColor; }
+  .riel i { position: absolute; left: 0; bottom: 14px; width: 100px; height: 3px; background: currentColor; transform-origin: 0 50%; transition: transform .5s var(--curva); }
+  .grupos > section { padding-block: 120px var(--e900); } :global(html:has([data-indice])) { scroll-padding-top: 72px; }
+  .g-cafe { background: var(--hoja); color: #fff; } .g-frias { background: var(--sierra); color: var(--hoja); } .g-comida { background: #EE8A34; color: var(--tinta); } .g-dulce { background: #f7e9dc; color: var(--carmesi); }
+  .tres { display: grid; gap: var(--e700); margin-top: var(--e700); } .tres :global(.vaso) { height: 320px; width: auto; overflow: visible; margin-bottom: var(--e300); transition: transform .9s var(--curva); transform-origin: 50% 100%; } .tres li:hover :global(.vaso) { transform: rotate(-6deg) scale(1.04); } .tres p { margin-top: var(--e100); }
+  .grupo { display: grid; gap: var(--e600); } .lado .ovalo { width: min(240px, 60vw); margin-top: var(--e400); } .lado > p { margin-top: var(--e200); }
+  .lista { display: grid; gap: var(--e400); } .lista li { transition: transform .7s var(--curva), opacity .7s var(--curva); } .lista h3 { max-width: none; } .sello { display: inline-block; vertical-align: middle; margin-left: var(--e100); font-size: .875rem; line-height: 1.25rem; letter-spacing: 0; font-weight: 600; border: 1.5px solid currentColor; border-radius: 9999px; padding: var(--e50) var(--e100); }
+  @media (min-width: 1000px) { :global(html:has(.isla.fija:not(.fuera))) .indice { top: 88px; } .riel { gap: var(--e200); } }
+  @media (min-width: 900px) {
+    .cab-menu .cont { grid-template-columns: 1.6fr 1fr; align-items: center; } .copa { width: min(360px, 42svh); margin-bottom: -120px; } .tres { grid-template-columns: repeat(3, 1fr); } .tres :global(.vaso) { height: 440px; }
+    .grupo { grid-template-columns: 1fr 1.15fr; gap: var(--e800); align-items: start; } .lado { position: sticky; top: 176px; } .lado .ovalo { width: min(300px, 36svh); }
+    .lista { gap: var(--e500); padding-top: var(--e200); } .lista .t-1 { font-size: 3.75rem; line-height: 1; letter-spacing: -.05em; } .lista li p { margin-top: var(--e100); }
+  }
+  @media (hover: hover) { .lista:hover li { opacity: .5; } .lista li:hover { opacity: 1; transform: translateX(16px); } }
 </style>

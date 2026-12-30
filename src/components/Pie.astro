@@ -1,6 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 import Logo from './Logo.astro';
+import letras from '../data/letras.json';
 import { contacto, nav } from '../data/site';
 ---
 <footer class="oscuro f-tinta">
@@ -19,9 +20,10 @@ import { contacto, nav } from '../data/site';
     </ul>
   </div>
   <div class="cont base t-chica"><p>Café LARAT, Orizaba, Veracruz</p><p><a href="/privacidad/">Privacidad</a><a href="/terminos/">Términos</a></p></div>
+  <div class="pie-l" aria-hidden="true">{letras.map((l) => <svg viewBox={`${l.x} 0 ${l.w} 310`}><path fill-rule="evenodd" d={l.d} /></svg>)}</div>
 </footer>
 <style>
-  footer { padding-block: var(--e800) var(--e300); }
+  footer { padding-block: var(--e800) 0; overflow: clip; } .pie-l { display: flex; gap: 1.5%; padding: var(--e400) var(--e200) 0; margin-bottom: -4vw; } .pie-l svg { flex: 1; min-width: 0; fill: var(--cereza); }
   .rejilla { display: grid; gap: var(--e600) var(--e700); }
   a { text-decoration: none; } a:hover { text-decoration: underline; text-decoration-color: var(--cereza); text-underline-offset: 6px; }
   li a { display: inline-flex; align-items: center; gap: var(--e75); min-height: 44px; } li svg { width: 20px; height: 20px; color: var(--cereza); }

@@ -1,0 +1,9 @@
+---
+// Una pregunta del formulario. `auto` avanza sola al elegir una opción.
+interface Props { titulo: string; opcional?: boolean; auto?: boolean }
+const { titulo, opcional = false, auto = false } = Astro.props;
+---
+<div class="etapa" role="group" aria-label={titulo} data-etapa data-opcional={opcional ? '' : undefined} data-auto={auto ? '' : undefined}>
+  <h3 class="t-1" tabindex="-1">{titulo}</h3>
+  <slot />
+</div>
