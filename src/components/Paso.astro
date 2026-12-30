@@ -1,0 +1,12 @@
+---
+import { Icon } from 'astro-icon/components';
+const { id, name, etiqueta, max = 12, valor = 2 } = Astro.props;
+---
+<div class="campo">
+  <label for={id}>{etiqueta}</label>
+  <div class="paso" data-paso>
+    <button type="button" aria-label="Quitar uno" data-menos><Icon name="ph:minus-bold" /></button>
+    <input id={id} name={name} data-label={etiqueta} type="number" inputmode="numeric" min="1" max={max} value={valor} />
+    <button type="button" aria-label="Agregar uno" data-mas><Icon name="ph:plus-bold" /></button>
+  </div>
+</div>

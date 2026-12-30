@@ -1,0 +1,25 @@
+---
+// Marco común: valida, arma el mensaje y lo abre en WhatsApp o correo.
+import { Icon } from 'astro-icon/components';
+interface Props { asunto: string; saludo: string; boton: string; nota?: string }
+const { asunto, saludo, boton, nota } = Astro.props;
+---
+<form class="form-caja claro" novalidate data-form data-asunto={asunto} data-saludo={saludo}>
+  <slot />
+  <div class="trampa" aria-hidden="true"><label>No llenar<input name="_web" tabindex="-1" autocomplete="off" /></label></div>
+  <div class="pila">
+    <button class="btn" type="submit"><Icon name="ph:whatsapp-logo-bold" />{boton}</button>
+    <p class="nota">{nota ?? 'Se abre WhatsApp con tu mensaje escrito. Tú lo revisas y lo envías.'}</p>
+  </div>
+</form>
+<div class="form-caja listo claro" hidden data-listo>
+  <svg class="burrito" viewBox="0 0 1375 855" aria-hidden="true"><use href="/logo.svg#burro" /></svg>
+  <h3 class="t-2" tabindex="-1">Tu mensaje está listo</h3>
+  <p>Falta enviarlo. Si WhatsApp no se abrió, usa cualquiera de estas opciones.</p>
+  <div class="acciones">
+    <a class="btn" data-wa target="_blank" rel="noopener"><Icon name="ph:whatsapp-logo-bold" />Abrir WhatsApp</a>
+    <a class="btn btn-l" data-mail><Icon name="ph:envelope-simple-bold" />Enviar por correo</a>
+    <button class="btn btn-l" type="button" data-copiar><Icon name="ph:copy-bold" /><span aria-live="polite">Copiar mensaje</span></button>
+  </div>
+  <button class="enlace" style="background:none;border:0;cursor:pointer;padding:0;text-decoration-line:underline" type="button" data-volver>Corregir mis datos</button>
+</div>

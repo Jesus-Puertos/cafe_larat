@@ -1,0 +1,30 @@
+---
+import { Icon } from 'astro-icon/components';
+import Logo from './Logo.astro';
+import { contacto, nav } from '../data/site';
+---
+<footer class="oscuro f-tinta">
+  <div class="cont rejilla">
+    <Logo alto={200} />
+    <div class="pila"><h2 class="t-3">Encuéntranos</h2>
+      <p><a href={contacto.maps} target="_blank" rel="noopener">{contacto.direccion}<br />{contacto.colonia}</a></p>
+      <p>Lunes a viernes, 7:00 a 21:00<br />Sábado, 10:00 a 21:00<br />Domingo, 16:00 a 21:00</p>
+    </div>
+    <ul>{[...nav, { href: '/contacto/', texto: 'Contacto' }].map((n) => <li><a href={n.href}>{n.texto}</a></li>)}</ul>
+    <ul>
+      <li><a href={contacto.instagram} target="_blank" rel="noopener"><Icon name="ph:instagram-logo" />Instagram</a></li>
+      <li><a href={contacto.facebook} target="_blank" rel="noopener"><Icon name="ph:facebook-logo" />Facebook</a></li>
+      <li><a href={`tel:+${contacto.whatsapp}`}><Icon name="ph:phone" />{contacto.telefono}</a></li>
+      <li><a href={`mailto:${contacto.correo}`}><Icon name="ph:envelope-simple" />{contacto.correo}</a></li>
+    </ul>
+  </div>
+  <div class="cont base t-chica"><p>Café LARAT, Orizaba, Veracruz</p><p><a href="/privacidad/">Privacidad</a><a href="/terminos/">Términos</a></p></div>
+</footer>
+<style>
+  footer { padding-block: var(--e800) var(--e300); }
+  .rejilla { display: grid; gap: var(--e600) var(--e700); }
+  a { text-decoration: none; } a:hover { text-decoration: underline; text-decoration-color: var(--cereza); text-underline-offset: 6px; }
+  li a { display: inline-flex; align-items: center; gap: var(--e75); min-height: 44px; } li svg { width: 20px; height: 20px; color: var(--cereza); }
+  .base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--e200); margin-top: var(--e700); color: var(--suave); } .base a { display: inline-block; padding: 12px 0 12px 24px; }
+  @media (min-width: 640px) { .rejilla { grid-template-columns: 1fr 1fr; } } @media (min-width: 1000px) { .rejilla { grid-template-columns: auto 1.4fr 1fr 1fr; } }
+</style>

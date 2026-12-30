@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+import { autor, menu } from '../data/site';
+import cafe from '../assets/fotos/latte.jpg';
+import frias from '../assets/fotos/bebida-capas.jpg';
+import comida from '../assets/fotos/ensalada-fresa.jpg';
+import dulce from '../assets/fotos/prensa-francesa.jpg';
+const fotos: Record<string, any> = { cafe: { src: cafe, alt: 'Latte en taza blanca sobre plato de madera' }, frias: { src: frias, alt: 'Bebida fría en capas con romero' }, comida: { src: comida, alt: 'Ensalada con fresas, arándanos, nuez y queso' }, dulce: { src: dulce, alt: 'Prensa francesa, taza y pan sobre una charola' } };
+---
+<Base titulo="Menú | Café LARAT, Orizaba" descripcion="Café, bebidas de autor, frappés, baguettes, ensaladas y postres de Café LARAT en Orizaba.">
+  <section class="cab-menu"><div class="cont">
+    <h1 class="t-hero degradado">El menú</h1><p class="t-sub">Lo que sale de la barra y de la cocina. Los precios y lo que hay hoy te los damos en el mostrador.</p>
+    <div class="fichas" role="group" aria-label="Filtrar el menú">{[{ id: 'todo', titulo: 'Todo' }, { id: 'autor', titulo: 'De autor' }, ...menu].map((g, i) => <button class="filtro" type="button" data-filtro={g.id} aria-pressed={i === 0 ? 'true' : 'false'}>{g.titulo}</button>)}</div>
+  </div></section>
+  <div class="cont grupos">
+    <section data-grupo="autor" class="autor oscuro"><h2 class="t-1">De autor</h2><ul>{autor.map((b) => <li><span class="gota" style={`background:${b.capas[1]}`} aria-hidden="true"></span><h3 class="t-3">{b.nombre}</h3><p class="t-chica">{b.base}. {b.notas.join(', ')}.</p></li>)}</ul></section>
+    {menu.map((g) => <section data-grupo={g.id} class="grupo">
+      <div class="lado"><div class="ovalo"><Image {...fotos[g.id]} widths={[240, 480]} sizes="240px" /></div></div>
+      <div><h2 class="t-1">{g.titulo}</h2><p class="nota-g">{g.nota}</p><ul>{g.items.map((p) => <li><div><h3 class="t-3">{p.nombre}</h3><p>{p.texto}</p></div>{p.sello && <span class="sello t-chica">{p.sello}</span>}</li>)}</ul></div>
+    </section>)}
+  </div>
+  <section class="f-niebla sec"><div class="cont pila"><h2 class="t-1">¿Ya sabes qué vas a pedir?</h2><p class="t-sub">Aparta tu mesa y cuéntanos el antojo en la nota.</p><a class="btn" href="/visitanos/#mesa">Aparta tu mesa<Icon name="ph:arrow-right-bold" /></a></div></section>
+</Base>
+<style>
+  .cab-menu { padding-top: 144px; } .cab-menu .cont { display: grid; gap: var(--e300); }
+  .filtro { min-height: 44px; padding: var(--e75) var(--e200); border-radius: 9999px; border: 1.5px solid #8c998c; background: none; cursor: pointer; font-weight: 500; transition: background-color .5s var(--curva), color .5s var(--curva), transform .5s var(--curva); } .filtro:hover { background: var(--niebla); } .filtro:active { transform: scale(.97); } .filtro[aria-pressed='true'] { background: var(--hoja); border-color: var(--hoja); color: #fff; }
+  .grupos { padding-block: var(--e600) var(--e900); display: grid; gap: var(--e800); min-height: 640px; align-content: start; }
+  [data-grupo]:not([hidden]) { animation: entra .8s var(--curva); } @keyframes entra { from { opacity: 0; transform: translateY(24px); } }
+  [hidden] { display: none !important; }
+  .autor { background: var(--tinta); border-radius: 24px; padding: var(--e400) var(--e300); display: grid; gap: var(--e400); } .autor ul { display: grid; gap: var(--e300) var(--e400); } .autor li { display: grid; grid-template-columns: 24px 1fr; gap: 0 var(--e100); align-items: center; align-content: start; } .autor li p { grid-column: 2; color: var(--suave); } .gota { width: 24px; height: 34px; border-radius: 50%; }
+  .grupo { display: grid; gap: var(--e400); align-items: start; } .lado .ovalo { width: 160px; } .nota-g { color: var(--suave); margin-top: var(--e100); }
+  .grupo ul { margin-top: var(--e300); display: grid; gap: var(--e300) var(--e600); } .grupo li { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--e200); } .grupo li p { color: var(--suave); }
+  .sello { flex: none; background: var(--cereza); color: var(--tinta); font-weight: 600; border-radius: 9999px; padding: var(--e50) var(--e100); }
+  @media (min-width: 768px) { .autor { padding: var(--e600); } .autor ul { grid-template-columns: repeat(3, 1fr); } .grupo { grid-template-columns: 240px 1fr; gap: var(--e800); } .lado { position: sticky; top: 112px; } .lado .ovalo { width: 240px; } .grupo ul { grid-template-columns: 1fr 1fr; } }
+</style>

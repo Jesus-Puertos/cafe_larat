@@ -1,0 +1,40 @@
+---
+import { Icon } from 'astro-icon/components';
+import { nav } from '../data/site';
+const ruta = Astro.url.pathname.replace(/\/?$/, '/');
+const todos = [{ href: '/', texto: 'Inicio' }, ...nav, { href: '/contacto/', texto: 'Contacto' }];
+---
+<header class="isla claro">
+  <nav aria-label="Principal">
+    <a class="marca" href="/" aria-label="Café LARAT, inicio">
+      <svg viewBox="0 0 1375 855" width="44" height="28" aria-hidden="true"><use href="/logo.svg#burro" /></svg>
+      <svg viewBox="0 0 1675 310" width="92" height="17" aria-hidden="true"><use href="/logo.svg#larat" /></svg>
+    </a>
+    <ul>{nav.map((n) => <li><a href={n.href} aria-current={ruta === n.href ? 'page' : undefined}>{n.texto}</a></li>)}</ul>
+    <a class="btn t-chica cta" href="/visitanos/#mesa">Aparta tu mesa</a>
+    <button class="hamb" type="button" aria-expanded="false" aria-controls="telon" aria-label="Abrir menú"><i></i><i></i></button>
+  </nav>
+</header>
+<div class="telon oscuro" id="telon" inert>
+  <ul>{todos.map((n, i) => <li style={`--n:${i}`}><a href={n.href} aria-current={ruta === n.href ? 'page' : undefined}>{n.texto}</a></li>)}</ul>
+  <a class="btn btn-c" href="/visitanos/#mesa">Aparta tu mesa<Icon name="ph:arrow-right-bold" /></a>
+</div>
+<style>
+  .isla { position: fixed; z-index: 50; top: 0; inset-inline: 0; margin-top: 24px; pointer-events: none; view-transition-name: isla; }
+  nav { pointer-events: auto; width: max-content; max-width: calc(100vw - 32px); margin-inline: auto; display: flex; align-items: center; gap: var(--e200); padding: var(--e75); padding-left: var(--e200); border-radius: 9999px; background: #fbfcf8e0; backdrop-filter: blur(20px); border: 1px solid #1f3d2b26; color: var(--tinta); }
+  .marca { display: flex; align-items: center; gap: var(--e75); color: var(--hoja); min-height: 44px; }
+  ul { display: none; }
+  nav ul a { display: flex; align-items: center; min-height: 44px; padding-inline: var(--e100); font-size: .875rem; line-height: 1.25rem; font-weight: 500; text-decoration: none; border-radius: 9999px; transition: background-color .5s var(--curva); }
+  nav ul a:hover { background: var(--niebla); } nav ul a[aria-current] { background: var(--niebla); font-weight: 600; }
+  .cta { display: none; }
+  .hamb { position: relative; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--hoja); cursor: pointer; }
+  .hamb i { position: absolute; left: 13px; width: 18px; height: 2px; border-radius: 2px; background: #fff; transition: transform .6s var(--curva); }
+  .hamb i:first-child { top: 18px; } .hamb i:last-child { top: 25px; }
+  .hamb[aria-expanded='true'] i:first-child { transform: translateY(3.5px) rotate(45deg); } .hamb[aria-expanded='true'] i:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+  .telon { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: var(--e400); padding: var(--e900) var(--e300) var(--e400); background: #000c; backdrop-filter: blur(64px); opacity: 0; visibility: hidden; transition: opacity .6s var(--curva), visibility .6s; overflow: auto; }
+  .telon ul { display: grid; gap: var(--e50); } .telon li { overflow: hidden; }
+  .telon li a { display: block; font-size: 2.25rem; line-height: 2.5rem; font-weight: 600; letter-spacing: -.03em; text-decoration: none; padding-block: var(--e50); transform: translateY(48px); opacity: 0; transition: transform .7s var(--curva), opacity .7s var(--curva); transition-delay: calc(var(--n) * 50ms + 100ms); }
+  .telon a[aria-current] { color: var(--cereza); }
+  .telon.abierto { opacity: 1; visibility: visible; } .telon.abierto li a { transform: none; opacity: 1; }
+  @media (min-width: 1000px) { nav ul { display: flex; } .cta { display: inline-flex; } .hamb, .telon { display: none; } }
+</style>

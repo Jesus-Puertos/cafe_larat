@@ -1,0 +1,30 @@
+---
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+import Formulario from '../components/Formulario.astro';
+import Error from '../components/Error.astro';
+import Paso from '../components/Paso.astro';
+import { talleres } from '../data/site';
+---
+<Base titulo="Talleres de café y arte en Orizaba | Café LARAT" descripcion="BrewBar, barra de filtrados libre, pintura, fanzine y más. Pide que te avisen del siguiente taller de Café LARAT en Orizaba.">
+  <section class="oscuro f-carmesi cabeza"><div class="cont"><h1 class="t-hero degradado">Ven por el café,<br /> quédate al taller</h1><p class="t-sub">No hace falta experiencia. En la barra se aprende probando y en la mesa, haciendo.</p><a class="btn btn-c" href="#aviso">Avísame del siguiente<Icon name="ph:arrow-down-bold" /></a></div></section>
+  <section class="oscuro f-carmesi colec"><div class="cont"><h2 class="t-1 rev cab">Los que ya vivimos</h2><ul>{talleres.map((t, i) => <li class="rev" style={`--d:${(i % 3) * .08}s`}><article class={`timbre c-${t.color}`}><div class="marco"><Icon name={t.icono} /><p class="t-chica">{t.cuando}</p><h3 class="t-2">{t.titulo}</h3><p>{t.texto}</p></div></article></li>)}</ul></div></section>
+  <section class="sec" id="aviso"><div class="cont form dos">
+    <div class="pila pega"><h2 class="t-1">Aparta tu lugar en el que sigue</h2><p class="t-sub">Las fechas salen por temporada y los lugares son pocos. Dinos qué te interesa y te escribimos cuando abra.</p>
+      <div class="timbre c-niebla" data-vista><div class="marco"><p class="t-chica">Tu boleto</p><p class="t-2" data-ver="taller" data-vacio="Elige un taller"></p><p><span data-ver="nombre" data-vacio="Tu nombre"></span>. Lugares: <span data-ver="lugares"></span></p></div></div></div>
+    <div><Formulario asunto="Me interesa un taller en LARAT" saludo="Hola, LARAT. Quiero que me avisen de un taller." boton="Avísenme por WhatsApp">
+      <fieldset><legend>¿Qué taller te llama?</legend><div class="fichas">{[...talleres.map((t) => ({ v: t.id, i: t.icono })), { v: 'El que sea', i: 'ph:hand-waving' }].map((t) => <label class="ficha"><input type="radio" name="taller" value={t.v} data-label="Taller" data-pide="Elige un taller, o el que sea." /><span><Icon name={t.i} />{t.v}</span></label>)}</div><Error /></fieldset>
+      <div class="duo"><div class="campo"><label for="t-nombre">Tu nombre</label><input class="entrada" id="t-nombre" name="nombre" autocomplete="name" data-label="Nombre" data-pide="Escribe tu nombre." /><Error /></div><Paso id="t-lugares" name="lugares" etiqueta="Lugares" max={8} valor={1} /></div>
+      <fieldset><legend>¿Has preparado café antes? <span class="opc">(opcional)</span></legend><div class="fichas">{['Nunca', 'En casa', 'Soy barista'].map((v) => <label class="ficha"><input type="radio" name="nivel" value={v} data-label="Experiencia" /><span>{v}</span></label>)}</div></fieldset>
+      <div class="campo"><label for="t-nota">¿Qué te gustaría aprender? <span class="opc">(opcional)</span></label><textarea class="entrada" id="t-nota" name="nota" data-label="Me gustaría" placeholder="Ej. arte latte, acuarela, bordado"></textarea></div>
+    </Formulario></div>
+  </div></section>
+</Base>
+<style>
+  .cabeza { padding-top: 160px; } .cabeza .cont { display: grid; gap: var(--e300); justify-items: start; } .colec { padding-block: var(--e800) var(--e900); margin-top: -1px; }
+  .colec ul { display: grid; gap: var(--e300); } .timbre { height: 100%; padding: var(--e300); } .marco { height: 100%; border: 1.5px solid currentColor; border-radius: 8px; padding: var(--e300); display: grid; gap: var(--e75); align-content: end; min-height: 280px; } .marco > :global(svg) { width: 56px; height: 56px; margin-bottom: auto; align-self: start; }
+  .c-hoja { background: var(--hoja); color: #fff; } .c-cereza { background: var(--cereza); color: var(--tinta); } .c-carmesi { background: #f7f0e2; color: var(--carmesi); } .c-niebla { background: var(--niebla); color: var(--hoja); }
+  .colec li:hover .timbre { transform: rotate(-1deg) translateY(-6px); } .colec .timbre { transition: transform .8s var(--curva); }
+  .pega .timbre { max-width: 360px; height: auto; margin-top: var(--e400); } .pega .marco { min-height: 176px; } [data-falta] { opacity: .75; }
+  @media (min-width: 640px) { .colec ul { grid-template-columns: 1fr 1fr; } } @media (min-width: 1000px) { .colec ul { grid-template-columns: repeat(3, 1fr); } .dos { grid-template-columns: 1fr 1.3fr; } .pega { position: sticky; top: 112px; } }
+</style>

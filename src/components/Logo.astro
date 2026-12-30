@@ -1,0 +1,11 @@
+---
+const { alto = 160 } = Astro.props;
+---
+<svg viewBox="0 0 250 364" height={alto} width={alto * 250 / 364} role="img" aria-label="Café LARAT">
+  <ellipse cx="125" cy="182" rx="122" ry="179" fill="none" stroke="var(--cereza)" stroke-width="4" />
+  <path d="M8 236Q125 228 242 236" fill="none" stroke="var(--cereza)" stroke-width="2" />
+  <path d="M115 32h20M115 332h20" stroke="var(--cereza)" stroke-width="3.5" stroke-linecap="round" />
+  <use href="/logo.svg#cafe" x="75" y="88" width="102" height="30" />
+  <use href="/logo.svg#burro" x="57" y="148" width="136" height="85" color="var(--cereza)" />
+  <use href="/logo.svg#larat" x="42" y="244" width="166" height="31" />
+</svg>

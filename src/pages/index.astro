@@ -1,0 +1,138 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+import Vaso from '../components/Vaso.astro';
+import Faq from '../components/Faq.astro';
+import { autor, contacto, faq, horario, resenas, talleres } from '../data/site';
+import latte from '../assets/fotos/latte-manos.jpg';
+import capas from '../assets/fotos/bebida-capas.jpg';
+import ensalada from '../assets/fotos/ensalada-fresa.jpg';
+import tosta from '../assets/fotos/tosta-tocino.jpg';
+import v60 from '../assets/fotos/filtrado-v60.jpg';
+import neon from '../assets/fotos/neon.jpg';
+import flor from '../assets/fotos/flor.jpg';
+import fruto from '../assets/fotos/fruto-maduro.jpg';
+import tueste from '../assets/fotos/tueste.jpg';
+const dias = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const hh = (n: number) => `${String(n).padStart(2, '0')}:00`;
+const schema = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'CafeOrCoffeeShop', name: contacto.nombre, url: Astro.site, image: new URL('/og.jpg', Astro.site), telephone: '+' + contacto.whatsapp, email: contacto.correo, priceRange: '$1 a $100', hasMap: contacto.maps, menu: new URL('/menu/', Astro.site), sameAs: [contacto.instagram, contacto.facebook],
+    address: { '@type': 'PostalAddress', streetAddress: 'Diag. de Avenida 2 1, Moctezuma', addressLocality: 'Orizaba', addressRegion: 'Veracruz', postalCode: '94380', addressCountry: 'MX' }, geo: { '@type': 'GeoCoordinates', latitude: contacto.lat, longitude: contacto.lng },
+    openingHoursSpecification: horario.map((x, i) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: dias[i], opens: hh(x.abre), closes: hh(x.cierra) })) },
+  { '@type': 'FAQPage', mainEntity: faq.map((q) => ({ '@type': 'Question', name: q.p, acceptedAnswer: { '@type': 'Answer', text: q.r } })) } ] };
+const platos = [
+  { img: capas, t: 'Bebidas frías', d: 'En capas, para tomar despacio.', alt: 'Vaso acanalado con una bebida fría en capas verde y ámbar, con una rama de romero', c: 'alta' },
+  { img: v60, t: 'Filtrados', d: 'Tú eliges el método.', alt: 'Barista vierte agua sobre un cono V60', c: '' },
+  { img: tosta, t: 'Menú nuevo', d: 'Tostas y baguettes recién salidos.', alt: 'Pan tostado con lechuga, tocino y aderezo sobre un plato café', c: '' },
+  { img: ensalada, t: 'Ensalada de fresa', d: 'Arándano, nuez y queso.', alt: 'Ensalada con fresas, arándanos, nuez y queso desmoronado', c: 'ancha' },
+];
+---
+<Base titulo="Café LARAT | Café de Zongolica en Orizaba" descripcion="Cafetería en el sur de Orizaba con café de altura de Zongolica, tostado en la barra. Bebidas de autor, comida y talleres. Abierto todos los días." schema={schema}>
+  <section class="hero">
+    <div class="cont hero-in">
+      <div class="hero-txt">
+        <h1 class="t-hero degradado">De la sierra<br /> a tu taza,<br /> sin prisa</h1>
+        <p class="t-sub">Café de altura de Zongolica, tostado en nuestra barra y servido en el sur de Orizaba.</p>
+        <div class="acciones"><a class="btn" href="/visitanos/#mesa">Aparta tu mesa<Icon name="ph:arrow-right-bold" /></a></div>
+        <p class="t-chica prueba"><Icon name="ph:star-fill" /><span><strong>5.0 en Google</strong>, con 9 reseñas</span></p>
+      </div>
+      <div class="hero-foto"><div class="ovalo"><Image src={latte} alt="Manos sosteniendo un latte con dibujo de hoja, con la playera de Café LARAT al fondo" widths={[320, 480, 720]} sizes="(min-width: 1000px) 400px, 280px" loading="eager" fetchpriority="high" /></div></div>
+    </div>
+    <svg class="sierra" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path fill="var(--niebla)" d="M0 250L120 214L250 236L390 170L470 186L560 116L640 60L664 72L690 58L770 128L860 172L960 150L1090 214L1220 180L1330 222L1440 196V420H0Z" />
+      <path fill="#fff" d="M560 116L640 60L664 72L690 58L770 128L742 122L716 134L690 112L664 132L636 110L606 128L586 114Z" />
+      <path fill="var(--sierra)" d="M0 306Q110 250 236 284T470 262T700 288T930 240T1180 282T1440 244V420H0Z" />
+      <path fill="var(--hoja)" d="M0 372Q130 330 270 348T540 336T800 350T1040 318T1260 342T1440 312V421H0Z" />
+      <path data-cresta fill="none" d="M0 372Q130 330 270 348T540 336T800 350T1040 318T1260 342T1440 312" />
+      <g data-burro transform="translate(660 344)" color="var(--hoja)"><use href="/logo.svg#burro" x="-66" y="-81" width="132" height="82" /></g>
+    </svg>
+  </section>
+
+  <section class="oscuro f-hoja datos">
+    <div class="cont">
+      <p class="vivo"><i></i><span data-estado>Lunes a viernes, 7:00 a 21:00</span></p>
+      <p><Icon name="ph:map-pin" /><a href={contacto.maps} target="_blank" rel="noopener">Colonia Moctezuma, Orizaba</a></p>
+      <p><Icon name="ph:mountains" /><span>Café de altura, Zongolica</span></p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="cont">
+      <div class="cab rev"><h2 class="t-1">Lo que se antoja hoy</h2><p class="t-sub">Entre semana abrimos a las siete. Ven a desayunar, a comer algo rico o solo por un café.</p></div>
+      <ul class="mosaico">{platos.map((p, i) => <li class={`rev ${p.c}`} style={`--d:${i * .08}s`}><a href="/menu/"><Image src={p.img} alt={p.alt} widths={[400, 720, 1067]} sizes="(min-width: 900px) 40vw, 92vw" /><span class="eti"><b class="t-3">{p.t}</b><span class="t-chica">{p.d}</span></span></a></li>)}</ul>
+      <p class="rev mas"><a class="enlace" href="/menu/">Ver el menú completo<Icon name="ph:arrow-right-bold" /></a></p>
+    </div>
+  </section>
+
+  <section class="oscuro f-tinta">
+    <div class="cont sec">
+      <div class="cab rev"><h2 class="t-1">Bebidas con nombre<br /> y con autor</h2><p class="t-sub">Cada barista diseñó la suya. Se parecen a quien las hizo.</p></div>
+      <ul class="autores">{autor.map((b, i) => <li class="rev" style={`--d:${i * .1}s`}>
+        <Vaso capas={b.capas} adorno={b.adorno} id={String(i)} />
+        <div class="pila"><div><h3 class="t-2">{b.nombre}</h3><p class="t-chica firma">{b.firma}, con {b.base.toLowerCase()}</p></div><p>{b.texto}</p><ul class="notas t-chica">{b.notas.map((n) => <li>{n}</li>)}</ul></div>
+      </li>)}</ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="cont origen">
+      <div class="trio rev"><div class="ovalo"><Image src={flor} alt="Flor blanca de cafeto" width={420} /></div><div class="ovalo"><Image src={fruto} alt="Cerezas de café amarillas en la rama" width={420} /></div><div class="ovalo"><Image src={tueste} alt="Grano recién tostado saliendo de la tostadora" width={420} /></div></div>
+      <div class="pila rev"><h2 class="t-1">Conocemos el café desde que es flor</h2><p class="t-sub">Antes que barra fuimos finca. Sigue el camino del grano, de la mata en Zongolica a la taza en Orizaba.</p><a class="enlace" href="/finca/">Recorrer la finca<Icon name="ph:arrow-right-bold" /></a></div>
+    </div>
+  </section>
+
+  <section class="f-niebla lema"><div class="cont"><p data-palabras>Tostamos cada muestra en la barra. Lo que hueles al entrar es lo que vas a tomar.</p></div></section>
+
+  <section class="oscuro f-carmesi sec">
+    <div class="cont">
+      <div class="cab rev"><h2 class="t-1">También venimos a aprender</h2><p class="t-sub">Barismo, pintura, fanzine y flores. Estos son algunos de los talleres que ya vivimos.</p></div>
+      <ul class="timbres">{talleres.slice(0, 4).map((t, i) => <li class="rev" style={`--d:${i * .08}s`}><div class="timbre t-hoja"><Icon name={t.icono} /><b class="t-3">{t.titulo}</b><span class="t-chica">{t.cuando}</span></div></li>)}</ul>
+      <p class="rev mas"><a class="btn btn-c" href="/talleres/">Avísame del siguiente<Icon name="ph:arrow-right-bold" /></a></p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="cont">
+      <h2 class="t-1 rev cab">Lo que dicen al salir</h2>
+      <ul class="voces">{resenas.map((r, i) => <li class="rev" style={`--d:${i * .08}s`}><blockquote class={i === 0 ? 't-2' : 't-3'}>{r.texto}</blockquote><p class="t-chica">{r.autor}, en Google</p></li>)}</ul>
+      <p class="rev mas"><a class="enlace" href={contacto.maps} target="_blank" rel="noopener">Leer todas en Google<Icon name="ph:arrow-up-right-bold" /></a></p>
+    </div>
+  </section>
+
+  <section class="f-niebla sec"><div class="cont preg"><h2 class="t-1 rev">Antes de venir</h2><div class="rev"><Faq lista={faq} /></div></div></section>
+
+  <section class="oscuro f-hoja sec">
+    <div class="cont cierre">
+      <div class="luz rev"><Image src={neon} alt="Letrero de neón de Café LARAT bajo lámparas de filamento" width={590} /></div>
+      <div class="pila rev"><h2 class="t-1">La luz está prendida</h2><p class="t-sub">Dinos cuántos vienen y a qué hora. Te confirmamos por mensaje.</p><a class="btn btn-c" href="/visitanos/#mesa">Aparta tu mesa<Icon name="ph:arrow-right-bold" /></a></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { position: relative; padding-top: 128px; overflow: clip; }
+  .hero-in { position: relative; display: grid; gap: var(--e500); }
+  .hero-txt { display: grid; gap: var(--e300); justify-items: start; align-content: center; position: relative; z-index: 3; }
+  .prueba { display: flex; align-items: center; gap: var(--e75); } .prueba svg { width: 20px; color: #b37f0c; }
+  .hero-foto { width: min(280px, 72vw); margin-inline: auto; padding: var(--e100); border: 3px solid var(--cereza); border-radius: 50%; position: relative; z-index: 1; margin-bottom: 104px; }
+  .sierra { position: absolute; inset: auto 0 -1px; width: 100%; height: 300px; z-index: 0; pointer-events: none; }
+  .datos { padding-block: var(--e200) var(--e400); position: relative; } .datos .cont { display: grid; gap: var(--e75) var(--e500); } .datos p { display: flex; align-items: center; gap: var(--e75); min-height: 32px; font-weight: 500; } .datos svg { width: 20px; height: 20px; color: var(--cereza); } .datos a { padding-block: var(--e100); text-underline-offset: 6px; text-decoration-color: var(--cereza); }
+  .vivo i { width: 10px; height: 10px; margin: 5px; border-radius: 50%; background: #d8877a; } .vivo[data-abierto='true'] i { background: #9be28a; animation: late 2.4s var(--curva) infinite; } @keyframes late { 50% { box-shadow: 0 0 0 7px #9be28a33; } }
+  .mosaico { display: grid; gap: var(--e200); } .mosaico a { position: relative; display: block; height: 100%; min-height: 320px; border-radius: 24px; overflow: hidden; text-decoration: none; }
+  .mosaico img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--curva); } .mosaico a:hover img { transform: scale(1.05); }
+  .eti { position: absolute; left: var(--e75); bottom: var(--e75); display: grid; background: var(--blanco); color: var(--tinta); padding: var(--e100) var(--e200); border-radius: 16px; max-width: calc(100% - 16px); }
+  .mas { margin-top: var(--e400); }
+  .autores { display: grid; gap: var(--e600) var(--e400); } .autores > li { display: grid; gap: var(--e300); align-content: start; } .firma { color: var(--cereza); margin-top: var(--e50); }
+  :global(.vaso) { height: 280px; width: auto; justify-self: start; margin-left: -24px; } :global(.vaso path[class]) { transition: transform 1.2s var(--curva); } .autores > li:hover :global(.c1) { transform: translateY(-9px); } .autores > li:hover :global(.c2) { transform: translateY(8px); } .autores > li:hover :global(.c3) { transform: translateY(-7px); }
+  .notas { display: flex; flex-wrap: wrap; gap: var(--e75); } .notas li { border: 1px solid #6b6b6b; border-radius: 9999px; padding: var(--e50) var(--e100); }
+  .origen, .cierre, .preg { display: grid; gap: var(--e600); align-items: center; }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--e100); } .trio > :nth-child(2) { transform: translateY(32px); } .trio > :nth-child(3) { transform: translateY(64px); } .trio { padding-bottom: 64px; }
+  .lema { padding-block: var(--e900); } .lema p { font-size: 2.25rem; line-height: 2.5rem; font-weight: 600; letter-spacing: -.04em; max-width: 960px; text-wrap: balance; color: var(--hoja); }
+  .timbres { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--e200); } .timbre { background: #f7f0e2; color: var(--carmesi); padding: var(--e400) var(--e300); min-height: 240px; height: 100%; display: flex; flex-direction: column; } .timbre svg { width: 48px; height: 48px; margin-bottom: auto; } .timbre b { font-weight: 600; margin-top: var(--e300); } .timbres li { transition-property: opacity, transform, filter; } .timbres .timbre { transition: transform .8s var(--curva); } .timbres li:nth-child(odd) .timbre { transform: rotate(-1.5deg); } .timbres li:nth-child(even) .timbre { transform: rotate(1.5deg); } .timbres li:hover .timbre { transform: rotate(0) translateY(-6px); }
+  .voces { display: grid; gap: var(--e400) var(--e600); } .voces blockquote { text-wrap: pretty; } .voces p { color: var(--suave); margin-top: var(--e100); }
+  .luz { border-radius: 24px; overflow: hidden; max-width: 480px; } .luz img { width: 100%; }
+  @media (max-width: 420px) { .timbre { padding: var(--e300) var(--e200); } }
+  @media (min-width: 768px) { .datos .cont { display: flex; justify-content: space-between; } .lema p { font-size: 3.75rem; line-height: 1; } .timbres { grid-template-columns: repeat(4, 1fr); gap: var(--e300); } .autores { grid-template-columns: repeat(3, 1fr); } .voces { grid-template-columns: 1.4fr 1fr 1fr; } }
+  @media (min-width: 900px) { .mosaico { grid-template-columns: 1.1fr 1fr 1fr; grid-template-rows: 340px 300px; } .mosaico .alta { grid-row: span 2; } .mosaico .ancha { grid-column: span 2; } .mosaico .ancha img { object-position: 50% 45%; } }
+  @media (min-width: 1000px) { .hero { padding-top: 120px; } .hero-in { grid-template-columns: 1fr 400px; min-height: 700px; align-items: start; } .hero-txt { padding-top: 48px; } .hero-foto { width: 400px; margin: 0; } .sierra { height: 420px; } .origen { grid-template-columns: 1fr 1fr; gap: var(--e900); } .preg { grid-template-columns: 1fr 1.6fr; align-items: start; } .cierre { grid-template-columns: 480px 1fr; gap: var(--e900); } }
+</style>
